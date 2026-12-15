@@ -1,0 +1,3305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anton • Kreator Virtual serta Teman Perjalanan Busway Jakarta</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & KOREAN STICKER-ART PALETTE
+       Zero external dependencies — system rounded typography & inline SVGs only
+       ========================================================================== */
+    :root {
+      --navy: #1B2A4A;
+      --navy-deep: #111B33;
+      --sky: #1E88E5;
+      --sky-dark: #1565C0;
+      --light-blue: #64B5F6;
+      --light-blue-soft: #E3F2FD;
+      --amber: #F5A623;
+      --amber-soft: #FFF4DC;
+      --white: #FFFFFF;
+      --cream: #FFFDF7;
+      --cream-alt: #F7F4EA;
+      --coral: #FF8A80;
+      --coral-soft: #FFEBEE;
+      --mint: #26A69A;
+      --mint-soft: #E0F2F1;
+      --text-main: #1B2A4A;
+      --text-muted: #526282;
+      --border-soft: rgba(27, 42, 74, 0.1);
+      --shadow-sticker: 0 6px 0 rgba(27, 42, 74, 0.09), 0 14px 28px rgba(27, 42, 74, 0.08);
+      --shadow-float: 0 8px 0 rgba(27, 42, 74, 0.14), 0 18px 36px rgba(27, 42, 74, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-rounded: 'SF Pro Rounded', 'Nunito', 'Quicksand', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--cream);
+      color: var(--text-main);
+      font-family: var(--font-rounded);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Playful transit dot-grid background */
+    body {
+      background-image:
+        radial-gradient(rgba(30, 136, 229, 0.14) 2px, transparent 2px),
+        radial-gradient(rgba(245, 166, 35, 0.16) 2px, transparent 2px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       STICKER-ART UTILITY CLASSES
+       ========================================================================== */
+    .sticker-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 3.5px solid var(--white);
+      box-shadow: var(--shadow-sticker);
+      padding: 24px;
+      position: relative;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      border: 2.5px solid var(--white);
+      box-shadow: 0 4px 0 rgba(27, 42, 74, 0.1);
+      transform: rotate(-0.8deg);
+    }
+
+    .sticker-pill:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+
+    .sticker-pill--navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .sticker-pill--sky {
+      background: var(--light-blue-soft);
+      color: var(--sky-dark);
+    }
+
+    .sticker-pill--amber {
+      background: var(--amber-soft);
+      color: #9A5B00;
+    }
+
+    .sticker-pill--coral {
+      background: var(--coral-soft);
+      color: #B71C1C;
+    }
+
+    .sticker-pill--mint {
+      background: var(--mint-soft);
+      color: #00695C;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: 3px solid var(--white);
+      border-bottom-width: 5px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(27, 42, 74, 0.16), 0 10px 18px rgba(27, 42, 74, 0.1);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 7px 0 rgba(27, 42, 74, 0.18), 0 14px 24px rgba(27, 42, 74, 0.14);
+    }
+
+    .btn:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(27, 42, 74, 0.16);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--sky), #1976D2);
+      color: var(--white);
+    }
+
+    .btn--amber {
+      background: linear-gradient(135deg, #FFCA28, var(--amber));
+      color: var(--navy-deep);
+    }
+
+    .btn--navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn--ghost {
+      background: var(--white);
+      color: var(--navy);
+      border-color: rgba(27, 42, 74, 0.14);
+    }
+
+    .btn--sm {
+      min-height: 40px;
+      padding: 7px 15px;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       TOP TRANSIT-ROUTE NAVIGATION BAR
+       ========================================================================== */
+    .top-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 3px solid rgba(27, 42, 74, 0.08);
+      padding: 12px 16px;
+    }
+
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--navy), var(--sky-dark));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 0 rgba(27, 42, 74, 0.18);
+      position: relative;
+      transform: rotate(-3deg);
+    }
+
+    .brand-logo-badge::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2.5px solid var(--white);
+    }
+
+    .brand-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .live-status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Transit Corridor Line Stepper Navigation */
+    .route-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+      background: var(--white);
+      padding: 7px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 5px 0 rgba(27, 42, 74, 0.07), 0 8px 18px rgba(27, 42, 74, 0.06);
+      border: 2.5px solid rgba(27, 42, 74, 0.08);
+    }
+
+    .route-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      padding: 8px 12px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+
+    .route-tab:hover {
+      background: var(--light-blue-soft);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .route-tab.is-active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 4px 0 rgba(17, 27, 51, 0.35);
+      transform: scale(1.02);
+    }
+
+    .route-tab-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--light-blue-soft);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .route-tab.is-active .route-tab-num {
+      background: var(--amber);
+      color: var(--navy-deep);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & MULTI-VIEW TRANSITIONS
+       ========================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: stickerPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    @keyframes stickerPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .view-footer-nav {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2.5px dashed rgba(27, 42, 74, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       VIEW 1: IDENTITY & UNIFORM STUDIO
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-heading {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-heading .highlight-sky {
+      color: var(--sky);
+      position: relative;
+      display: inline-block;
+    }
+
+    .catchphrase-box {
+      background: linear-gradient(135deg, var(--amber-soft), #FFF9EB);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 2.5px solid #F5A623;
+      box-shadow: 0 5px 0 rgba(245, 166, 35, 0.2);
+      position: relative;
+    }
+
+    .catchphrase-id {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .catchphrase-en {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #8C5800;
+      font-style: italic;
+    }
+
+    .hero-bio {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Persona Biodata Sticker Card */
+    .persona-card {
+      background: var(--light-blue-soft);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      border: 2.5px solid var(--white);
+      box-shadow: 0 5px 0 rgba(30, 136, 229, 0.14);
+      margin-top: 14px;
+    }
+
+    .persona-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .persona-card-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .persona-item {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 9px 12px;
+      border: 2px solid rgba(27, 42, 74, 0.06);
+      box-shadow: 0 3px 0 rgba(27, 42, 74, 0.05);
+    }
+
+    .persona-item--wide {
+      grid-column: 1 / -1;
+    }
+
+    .persona-label {
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sky-dark);
+      margin-bottom: 2px;
+    }
+
+    .persona-value {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .audience-block-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky-dark);
+      margin-bottom: 10px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .audience-chip {
+      background: var(--cream-alt);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--navy);
+      border: 2.5px solid var(--white);
+      box-shadow: 0 4px 0 rgba(27, 42, 74, 0.07);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .audience-chip:hover {
+      transform: translateY(-2px) rotate(-0.6deg);
+    }
+
+    /* Avatar Character Card */
+    .avatar-studio-card {
+      background: linear-gradient(165deg, #1B2A4A 0%, #243B6B 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .avatar-stage {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #13203B;
+      border: 3.5px solid var(--white);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      position: relative;
+      aspect-ratio: 420 / 440;
+    }
+
+    .avatar-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .uniform-switcher-panel {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .uniform-switcher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .uniform-switcher-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .uniform-active-tag {
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--amber);
+      color: var(--navy-deep);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      appearance: none;
+      border: 2.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom-width: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 9px 8px;
+      min-height: 56px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .swatch-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .swatch-btn.is-selected {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--amber);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(27, 42, 74, 0.25);
+    }
+
+    .swatch-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       VIEW 2: CAMPAIGN SHOWCASE & 9:16 VLOG PLAYER
+       ========================================================================== */
+    .campaign-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .phone-mockup-card {
+      background: var(--navy);
+      border-radius: 34px;
+      padding: 14px;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-float);
+      color: var(--white);
+    }
+
+    .reel-viewport {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #0F1A30;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .reel-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .reel-top-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .reel-badge {
+      background: rgba(27, 42, 74, 0.85);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .reel-time-pill {
+      background: var(--amber);
+      color: var(--navy-deep);
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .reel-caption-overlay {
+      position: absolute;
+      bottom: 14px;
+      left: 12px;
+      right: 12px;
+      background: rgba(17, 27, 51, 0.92);
+      color: var(--white);
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.35;
+      border: 2px solid rgba(245, 166, 35, 0.75);
+      text-align: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .reel-caption-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reel-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reel-scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reel-scrubber {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .reel-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .case-study-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .script-timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .script-beat {
+      background: var(--cream-alt);
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 2.5px solid var(--white);
+      box-shadow: 0 3px 0 rgba(27, 42, 74, 0.06);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .script-beat:hover {
+      border-color: var(--light-blue);
+      transform: translateY(-2px);
+    }
+
+    .script-beat.is-active-beat {
+      background: var(--light-blue-soft);
+      border-color: var(--sky);
+    }
+
+    .script-beat-time {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--sky-dark);
+      background: var(--white);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 5px;
+    }
+
+    .script-beat-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .script-beat-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .story-frame-card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 10px;
+      border: 2.5px solid rgba(27, 42, 74, 0.08);
+      box-shadow: 0 4px 0 rgba(27, 42, 74, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .story-frame-card:hover {
+      transform: translateY(-3px) rotate(-0.8deg);
+    }
+
+    .story-frame-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      background: var(--navy);
+    }
+
+    .story-frame-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .story-frame-label {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--sky-dark);
+      display: block;
+    }
+
+    .story-frame-desc {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .compliance-banner {
+      background: var(--mint-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 2.5px solid rgba(38, 166, 154, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .compliance-list {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #134E4A;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ==========================================================================
+       VIEW 3: GAMIFIED BUSWAY RATE CARD & ESTIMATOR
+       ========================================================================== */
+    .busway-game-card {
+      background: linear-gradient(180deg, #1B2A4A 0%, #223763 100%);
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .game-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tap-in-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--navy-deep);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 900;
+      border: 3px solid var(--white);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .busway-track-svg-wrap {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px 6px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .busway-track-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #bus-sprite-group {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .halte-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .halte-tier-card {
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 12px;
+      border: 2.5px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .halte-tier-card.is-reached {
+      background: rgba(100, 181, 246, 0.2);
+      border-color: var(--light-blue);
+    }
+
+    .halte-tier-card.is-current {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--amber);
+      transform: translateY(-4px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .halte-tier-code {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .halte-tier-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+
+    .halte-tier-range {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .halte-tier-card.is-current .halte-tier-range {
+      color: var(--sky-dark);
+    }
+
+    .halte-tier-perk {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-top: 4px;
+    }
+
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .rate-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rate-row {
+      background: var(--cream-alt);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2.5px solid var(--white);
+      box-shadow: 0 4px 0 rgba(27, 42, 74, 0.06);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.85fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .rate-row-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .rate-row-desc {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .input-group-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .styled-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2.5px solid rgba(27, 42, 74, 0.16);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--navy);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .styled-input:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+    }
+
+    .stepper-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 2.5px solid var(--white);
+      border-bottom-width: 4px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--sky);
+      transform: scale(1.06);
+    }
+
+    .base-fee-toggle-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed rgba(27, 42, 74, 0.12);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .switch-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--sky);
+      cursor: pointer;
+    }
+
+    .summary-receipt-card {
+      background: var(--white);
+      border: 3.5px solid var(--sky);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .summary-line strong {
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .summary-total-box {
+      background: var(--amber-soft);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2.5px solid var(--amber);
+      box-shadow: 0 5px 0 rgba(245, 166, 35, 0.2);
+      text-align: center;
+    }
+
+    .summary-total-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #8C5800;
+    }
+
+    .summary-total-amount {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       VIEW 4: E-MONEY CARD CHECKOUT & RESPONSIBLE AI POLICY
+       ========================================================================== */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Tactile Jakarta Transit E-Money Card */
+    .emoney-card-stage {
+      perspective: 1000px;
+    }
+
+    .emoney-card {
+      background: linear-gradient(135deg, #1B2A4A 0%, #1E88E5 62%, #42A5F5 100%);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 22px;
+      border: 4px solid var(--white);
+      box-shadow: 0 16px 34px rgba(27, 42, 74, 0.25);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .emoney-card.is-tapping {
+      animation: gateTapBounce 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes gateTapBounce {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(0.95) translateY(10px) rotate(-1.5deg); }
+      75% { transform: scale(1.03) translateY(-4px) rotate(1deg); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .emoney-card::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .emoney-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .emoney-issuer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .emoney-issuer-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .emoney-issuer-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .emoney-chip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .emoney-holder-block {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .emoney-field-caption {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .emoney-holder-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--white);
+    }
+
+    .emoney-holder-email {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #E3F2FD;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .emoney-mini-sticker {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: var(--cream);
+      border: 3px solid var(--white);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .emoney-mini-sticker svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .emoney-back-strip {
+      background: rgba(17, 27, 51, 0.72);
+      border-radius: 18px;
+      padding: 13px 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .emoney-strip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .emoney-serial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+    }
+
+    /* Turnstile Gate Reader Box */
+    .gate-reader-box {
+      margin-top: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 14px 18px;
+      border: 3px solid var(--white);
+      box-shadow: var(--shadow-sticker);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gate-led {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      flex-shrink: 0;
+    }
+
+    .gate-reader-box.is-beep .gate-led {
+      background: #4ADE80;
+      box-shadow: 0 0 14px #4ADE80;
+    }
+
+    .validation-msg {
+      background: var(--coral-soft);
+      color: #B71C1C;
+      border: 2px solid var(--coral);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .validation-msg.is-visible {
+      display: block;
+    }
+
+    .boarding-pass-receipt {
+      margin-top: 16px;
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2.5px dashed var(--sky);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .boarding-pass-receipt.is-visible {
+      display: flex;
+      animation: stickerPopIn 0.3s ease forwards;
+    }
+
+    .receipt-pre {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--navy);
+      white-space: pre-wrap;
+      line-height: 1.45;
+      border: 1.5px solid rgba(27, 42, 74, 0.1);
+    }
+
+    .policy-panel {
+      margin-top: 24px;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      border: 3px solid rgba(27, 42, 74, 0.1);
+      box-shadow: var(--shadow-sticker);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .policy-item {
+      background: var(--cream-alt);
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--white);
+    }
+
+    .policy-item-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .policy-item-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .campaign-layout,
+      .estimator-grid,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-mockup-card {
+        max-width: 360px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .halte-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .route-stepper {
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 22px;
+      }
+
+      .route-tab {
+        font-size: 0.8rem;
+        padding: 8px 8px;
+      }
+
+      .storyboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .script-timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .rate-row {
+        grid-template-columns: 1fr;
+      }
+
+      .audience-grid,
+      .persona-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sticker-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP TRANSIT-ROUTE NAVIGATION BAR
+       ======================================================================== -->
+  <header class="top-nav-wrapper">
+    <div class="top-nav-inner">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-logo-badge" aria-hidden="true">TJ</div>
+          <div>
+            <div class="brand-title">ANTON • Komuter Virtual Jakarta</div>
+            <div class="brand-sub">Portofolio Komersial dan Booking Campaign</div>
+          </div>
+        </div>
+        <div class="live-status-strip">
+          <span class="sticker-pill sticker-pill--amber" id="nav-uniform-pill">Seragam: Biru Tua</span>
+          <span class="sticker-pill sticker-pill--sky" id="nav-total-pill">Estimasi: Rp 2.500.000</span>
+        </div>
+      </div>
+
+      <nav class="route-stepper" aria-label="Navigasi Rute Portofolio Anton">
+        <button type="button" class="route-tab is-active" data-view="1" onclick="switchView(1)">
+          <span class="route-tab-num">1</span>
+          <span>Identitas dan Seragam</span>
+        </button>
+        <button type="button" class="route-tab" data-view="2" onclick="switchView(2)">
+          <span class="route-tab-num">2</span>
+          <span>Campaign dan Vlog</span>
+        </button>
+        <button type="button" class="route-tab" data-view="3" onclick="switchView(3)">
+          <span class="route-tab-num">3</span>
+          <span>Kalkulator Tarif</span>
+        </button>
+        <button type="button" class="route-tab" data-view="4" onclick="switchView(4)">
+          <span class="route-tab-num">4</span>
+          <span>Kartu E-Money</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ======================================================================
+         VIEW 1: IDENTITY & UNIFORM STUDIO
+         ====================================================================== -->
+    <section id="view-1" class="view-section is-active" aria-labelledby="view1-title">
+      <div class="hero-grid">
+        <!-- Left Column: Virtual Identity, Catchphrase & Target Audience -->
+        <div class="sticker-card hero-copy-card">
+          <div>
+            <div class="hero-badges">
+              <span class="sticker-pill sticker-pill--coral">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#B71C1C"/>
+                </svg>
+                Talenta Virtual AI
+              </span>
+              <span class="sticker-pill sticker-pill--sky">Konten Transit Jakarta</span>
+            </div>
+
+            <h1 id="view1-title" class="hero-heading" style="margin-top: 14px;">
+              Halo, aku <span class="highlight-sky">Anton!</span><br />
+              Teman Busway di Jakarta
+            </h1>
+
+            <div class="catchphrase-box" style="margin-top: 16px;">
+              <div class="catchphrase-id">“Teman perjalanan busway kamu di setiap sudut Jakarta!”</div>
+            </div>
+
+            <p class="hero-bio" style="margin-top: 14px;">
+              Kreator virtual bergaya stiker 2D yang berbagi vlog rute Transjakarta, tips transit anti-nyasar, serta potret keseharian komuter dari halte ke halte.
+            </p>
+
+            <!-- Kartu Profil Persona Anton -->
+            <div class="persona-card" aria-label="Biodata dan Persona Anton">
+              <div class="persona-card-header">
+                <span class="persona-card-title">Kartu Profil Komuter Anton</span>
+                <span class="sticker-pill sticker-pill--amber" style="padding: 3px 10px; font-size: 0.72rem;">ID • JKT-09</span>
+              </div>
+              <div class="persona-grid">
+                <div class="persona-item">
+                  <div class="persona-label">Umur serta Kelahiran</div>
+                  <div class="persona-value">22 Tahun • Jakarta, 17 Agustus</div>
+                </div>
+                <div class="persona-item">
+                  <div class="persona-label">Pekerjaan</div>
+                  <div class="persona-value">Kreator Virtual serta Pemandu Rute</div>
+                </div>
+                <div class="persona-item persona-item--wide">
+                  <div class="persona-label">Rute Busway Favorit</div>
+                  <div class="persona-value">Koridor 1 Blok M sampai Kota serta Koridor 9 Pinang Ranti sampai Pluit</div>
+                </div>
+                <div class="persona-item persona-item--wide">
+                  <div class="persona-label">Tempat Favorit di Jakarta</div>
+                  <div class="persona-value">JPO Bundaran Senayan, Taman Literasi Blok M, serta Tebet Eco Park</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="audience-block-title">Audiens Utama Komuter</div>
+            <div class="audience-grid">
+              <div class="audience-chip">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="4" fill="#1E88E5"/>
+                  <rect x="6" y="7" width="12" height="5" rx="1.5" fill="#FFFFFF"/>
+                  <circle cx="8" cy="15.5" r="1.5" fill="#F5A623"/>
+                  <circle cx="16" cy="15.5" r="1.5" fill="#F5A623"/>
+                </svg>
+                <span>Komuter Harian</span>
+              </div>
+              <div class="audience-chip">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 4L2 9L12 14L22 9L12 4Z" fill="#1B2A4A"/>
+                  <path d="M6 11.5V16.5C6 18 9 19.5 12 19.5C15 19.5 18 18 18 16.5V11.5" fill="#64B5F6"/>
+                </svg>
+                <span>Mahasiswa serta Pelajar</span>
+              </div>
+              <div class="audience-chip">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="7" width="16" height="12" rx="3" fill="#F5A623"/>
+                  <path d="M9 7V5C9 4.4 9.4 4 10 4H14C14.6 4 15 4.4 15 5V7" stroke="#1B2A4A" stroke-width="2.2"/>
+                </svg>
+                <span>Pekerja Kantoran</span>
+              </div>
+              <div class="audience-chip">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="#FF8A80"/>
+                  <path d="M9 15V9L16 7.5V13.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>Penonton Konser</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Anton 2D Lineless Sticker-Art Avatar + Halte Bundaran Senayan Turnstile Scene -->
+        <div class="sticker-card avatar-studio-card">
+          <div class="avatar-stage" role="img" aria-label="Ilustrasi karakter virtual Anton berseragam transit di gate tap-in Halte Bundaran Senayan malam hari">
+            <svg id="anton-hero-svg" viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0B152C"/>
+                  <stop offset="55%" stop-color="#1B2A4A"/>
+                  <stop offset="100%" stop-color="#283E6B"/>
+                </linearGradient>
+                <linearGradient id="platformFloorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8C6239"/>
+                  <stop offset="35%" stop-color="#D99B38"/>
+                  <stop offset="100%" stop-color="#F5B841"/>
+                </linearGradient>
+                <linearGradient id="gateMetalGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#4A5568"/>
+                  <stop offset="30%" stop-color="#CBD5E1"/>
+                  <stop offset="65%" stop-color="#94A3B8"/>
+                  <stop offset="100%" stop-color="#E5A93C"/>
+                </linearGradient>
+                <linearGradient id="skinShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFD8BE"/>
+                  <stop offset="100%" stop-color="#F6B898"/>
+                </linearGradient>
+                <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF8A80" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#FF8A80" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Crisp Korean Sticker Die-Cut White Outline Filter -->
+                <filter id="stickerOutline" x="-12%" y="-12%" width="124%" height="124%">
+                  <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5"/>
+                  <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE_FILL"/>
+                  <feComposite in="WHITE_FILL" in2="DILATED" operator="in" result="OUTLINE"/>
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#081021" flood-opacity="0.45"/>
+                  <feMerge>
+                    <feMergeNode in="OUTLINE"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Night Jakarta Sky -->
+              <rect width="420" height="440" fill="url(#nightSkyGrad)"/>
+
+              <!-- Subtle Night Stars -->
+              <circle cx="290" cy="36" r="2" fill="#FFFDF7" opacity="0.75"/>
+              <circle cx="342" cy="54" r="1.8" fill="#FFD54F" opacity="0.85"/>
+              <circle cx="395" cy="40" r="2.1" fill="#64B5F6" opacity="0.8"/>
+
+              <!-- Jakarta Skyscrapers Outside Shelter Glass on Right -->
+              <g opacity="0.92">
+                <rect x="275" y="102" width="44" height="150" rx="5" fill="#13213E"/>
+                <rect x="284" y="116" width="9" height="6" rx="1.5" fill="#FFD54F" opacity="0.85"/>
+                <rect x="299" y="116" width="9" height="6" rx="1.5" fill="#F5A623" opacity="0.75"/>
+                <rect x="284" y="130" width="9" height="6" rx="1.5" fill="#F5A623" opacity="0.7"/>
+                <rect x="299" y="130" width="9" height="6" rx="1.5" fill="#FFD54F" opacity="0.9"/>
+
+                <rect x="330" y="76" width="66" height="180" rx="6" fill="#162749"/>
+                <circle cx="348" cy="72" r="2.5" fill="#FF5252"/>
+                <rect x="342" y="94" width="11" height="7" rx="1.5" fill="#FFD54F" opacity="0.9"/>
+                <rect x="358" y="94" width="11" height="7" rx="1.5" fill="#F5A623" opacity="0.7"/>
+                <rect x="374" y="94" width="11" height="7" rx="1.5" fill="#FFD54F" opacity="0.85"/>
+                <rect x="342" y="110" width="11" height="7" rx="1.5" fill="#F5A623" opacity="0.8"/>
+                <rect x="358" y="110" width="11" height="7" rx="1.5" fill="#FFD54F" opacity="0.9"/>
+              </g>
+
+              <!-- Halte Bundaran Senayan Shelter Canopy & Warm Ceiling Lights -->
+              <g>
+                <polygon points="0,0 325,0 265,112 0,162" fill="#232B3E" opacity="0.92"/>
+                <polygon points="56,12 184,12 170,22 46,22" fill="#FFD54F"/>
+                <polygon points="24,62 128,48 118,57 18,70" fill="#F5A623"/>
+                <polygon points="154,104 275,68 275,212 154,218" fill="#1E3A6E" opacity="0.34"/>
+                <line x1="154" y1="104" x2="154" y2="218" stroke="#3B4863" stroke-width="6"/>
+                <line x1="204" y1="88" x2="204" y2="215" stroke="#3B4863" stroke-width="5"/>
+                <line x1="254" y1="74" x2="254" y2="212" stroke="#3B4863" stroke-width="5"/>
+
+                <!-- Hanging Digital Schedule Board on Left -->
+                <rect x="8" y="118" width="66" height="32" rx="5" fill="#111827" stroke="#F5A623" stroke-width="2.5"/>
+                <rect x="14" y="125" width="32" height="3" rx="1.5" fill="#FFD54F"/>
+                <rect x="52" y="125" width="14" height="3" rx="1.5" fill="#F5A623"/>
+                <rect x="14" y="132" width="26" height="3" rx="1.5" fill="#FFD54F"/>
+                <rect x="52" y="132" width="14" height="3" rx="1.5" fill="#F5A623"/>
+                <rect x="14" y="139" width="36" height="3" rx="1.5" fill="#FFD54F"/>
+
+                <!-- Glowing Golden-Bordered "BUNDARAN SENAYAN" Station Sign (Top Right) -->
+                <g transform="translate(262, 52) rotate(-11)">
+                  <rect x="0" y="0" width="152" height="38" rx="9" fill="#111B33" stroke="#FFD54F" stroke-width="3.5"/>
+                  <circle cx="20" cy="19" r="10" fill="#1E88E5" stroke="#FFFFFF" stroke-width="1.8"/>
+                  <path d="M15 22 L21 15 M19 24 L25 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                  <text x="86" y="23" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF7" letter-spacing="0.4">BUNDARAN SENAYAN</text>
+                </g>
+              </g>
+
+              <!-- Blue-and-White Transjakarta Bus Approaching Outside Shelter on Right -->
+              <g transform="translate(274, 178)">
+                <rect x="0" y="8" width="136" height="48" rx="10" fill="#FFFFFF"/>
+                <path d="M0 32 H136 V48 C136 52.4 132.4 56 128 56 H8 C3.6 56 0 52.4 0 48 Z" fill="#1E88E5"/>
+                <rect x="10" y="14" width="24" height="14" rx="3" fill="#1B2A4A"/>
+                <rect x="38" y="14" width="24" height="14" rx="3" fill="#1B2A4A"/>
+                <rect x="66" y="14" width="24" height="14" rx="3" fill="#1B2A4A"/>
+                <rect x="96" y="13" width="32" height="17" rx="3" fill="#1B2A4A"/>
+                <circle cx="102" cy="44" r="5" fill="#FFD54F"/>
+                <circle cx="128" cy="44" r="5" fill="#FFD54F"/>
+                <circle cx="28" cy="56" r="7" fill="#111B33"/>
+                <circle cx="110" cy="56" r="7" fill="#111B33"/>
+              </g>
+
+              <!-- Warm Golden-Lit Shelter Platform Floor & Glass Safety Railing -->
+              <g>
+                <rect x="0" y="246" width="420" height="194" fill="url(#platformFloorGrad)"/>
+                <line x1="0" y1="295" x2="420" y2="295" stroke="#B7791F" stroke-width="1.5" opacity="0.45"/>
+                <line x1="0" y1="355" x2="420" y2="355" stroke="#B7791F" stroke-width="1.5" opacity="0.45"/>
+                <rect x="0" y="216" width="420" height="32" fill="#64B5F6" opacity="0.22"/>
+                <line x1="0" y1="216" x2="420" y2="216" stroke="#94A3B8" stroke-width="5"/>
+                <line x1="0" y1="246" x2="420" y2="246" stroke="#F5A623" stroke-width="4"/>
+              </g>
+
+              <!-- Left Metallic Turnstile Gate -->
+              <g transform="translate(46, 240)">
+                <polygon points="0,12 44,0 84,18 84,180 44,195 0,165" fill="url(#gateMetalGrad)" stroke="#334155" stroke-width="2"/>
+                <polygon points="0,48 -38,62 -30,118 0,104" fill="#1E293B"/>
+              </g>
+
+              <!-- Right Metallic Turnstile Gate with Glowing NFC Tap Reader & Green Arrow -->
+              <g transform="translate(292, 242)">
+                <polygon points="0,14 48,0 86,14 86,178 48,192 0,168" fill="url(#gateMetalGrad)" stroke="#334155" stroke-width="2"/>
+                <polygon points="10,16 46,6 76,16 44,34" fill="#0F172A" stroke="#F5A623" stroke-width="2"/>
+                <circle cx="43" cy="20" r="5" fill="none" stroke="#FFD54F" stroke-width="1.6"/>
+                <circle cx="43" cy="20" r="9" fill="none" stroke="#FFD54F" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <rect x="14" y="66" width="24" height="32" rx="4" fill="#0F172A"/>
+                <path d="M31 74 L20 88 M20 80 V88 H28" stroke="#69F0AE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </g>
+
+              <!-- ANTON CHARACTER ILLUSTRATION (Chest-Up 2D Flat Lineless Sticker-Art Matching Reference) -->
+              <g id="anton-character-group" filter="url(#stickerOutline)">
+                <!-- Back Hair Volume & Lower Neck Hair Tufts -->
+                <path d="M122 158 C110 92, 158 56, 210 58 C262 56, 310 92, 298 158 C306 196, 292 232, 272 246 L262 236 L252 252 L168 252 L158 236 L148 246 C128 232, 114 196, 122 158 Z" fill="#18171C"/>
+
+                <!-- Neck -->
+                <rect x="184" y="232" width="52" height="46" rx="18" fill="#F4B290"/>
+                <path d="M184 240 Q210 256 236 240 L236 258 Q210 272 184 258 Z" fill="#E39774" opacity="0.55"/>
+
+                <!-- Uniform Torso & Natural Relaxed Shoulders (Chest-Up Framing to Bottom Edge) -->
+                <g id="anton-uniform-body">
+                  <!-- Main Shirt Torso -->
+                  <path id="uniform-shirt-main" d="M108 282 C136 266, 284 266, 312 282 L338 440 H82 Z" fill="#1B2A4A"/>
+
+                  <!-- Left & Right Short Sleeves Extending Downward -->
+                  <path id="uniform-sleeve-left" d="M112 280 L64 334 L46 440 H94 L118 336 Z" fill="#1B2A4A"/>
+                  <path id="uniform-sleeve-right" d="M308 280 L356 334 L374 440 H326 L302 336 Z" fill="#1B2A4A"/>
+
+                  <!-- Subtle Sleeve Seam & Torso Shading -->
+                  <path d="M114 282 L94 440 H82 L108 282 Z" fill="#0B152C" opacity="0.2"/>
+                  <path d="M306 282 L326 440 H338 L312 282 Z" fill="#0B152C" opacity="0.2"/>
+
+                  <!-- Shoulder Epaulettes -->
+                  <path id="uniform-epaulette-left" d="M106 284 L156 270 L161 284 L112 298 Z" fill="#111C33"/>
+                  <circle cx="150" cy="278" r="3.5" fill="#64B5F6" opacity="0.75"/>
+                  <path id="uniform-epaulette-right" d="M314 284 L264 270 L259 284 L308 298 Z" fill="#111C33"/>
+                  <circle cx="270" cy="278" r="3.5" fill="#64B5F6" opacity="0.75"/>
+
+                  <!-- Center Shirt Placket & Buttons -->
+                  <rect x="202" y="304" width="16" height="136" rx="4" fill="#000000" opacity="0.16"/>
+                  <circle cx="210" cy="336" r="4" fill="#64B5F6" opacity="0.75"/>
+                  <circle cx="210" cy="384" r="4" fill="#64B5F6" opacity="0.75"/>
+                  <circle cx="210" cy="428" r="4" fill="#64B5F6" opacity="0.75"/>
+
+                  <!-- Crisp Folded Shirt Collar -->
+                  <path id="uniform-collar-left" d="M178 264 L210 306 L168 320 L156 280 Z" fill="#111C33"/>
+                  <path id="uniform-collar-right" d="M242 264 L210 306 L252 320 L264 280 Z" fill="#111C33"/>
+
+                  <!-- Chest Pockets Extending to Bottom Edge -->
+                  <rect id="uniform-pocket-left" x="122" y="354" width="64" height="86" rx="9" fill="#14213D"/>
+                  <path id="uniform-flap-left" d="M119 352 H189 V368 L154 380 L119 368 Z" fill="#111C33"/>
+                  <circle cx="154" cy="367" r="3.5" fill="#64B5F6" opacity="0.8"/>
+
+                  <rect id="uniform-pocket-right" x="234" y="354" width="64" height="86" rx="9" fill="#14213D"/>
+                  <path id="uniform-flap-right" d="M231 352 H301 V368 L266 380 L231 368 Z" fill="#111C33"/>
+                  <circle cx="266" cy="367" r="3.5" fill="#64B5F6" opacity="0.8"/>
+
+                  <!-- Wearer's Right Sleeve Shield Patch -->
+                  <g transform="translate(72, 326) rotate(-14)">
+                    <path id="uniform-sleeve-patch-border" d="M0 5 L18 0 L36 5 V19 C36 28, 18 35, 18 35 C18 35, 0 28, 0 19 Z" fill="#F5A623"/>
+                    <path id="uniform-sleeve-patch-fill" d="M4 8 L18 4 L32 8 V18.5 C32 25.5, 18 31, 18 31 C18 31, 4 25.5, 4 18.5 Z" fill="#1E88E5"/>
+                  </g>
+
+                  <!-- Wearer's Left Sleeve Edge Emblem Hint -->
+                  <g transform="translate(334, 336) rotate(12)">
+                    <circle cx="14" cy="14" r="13" fill="#FFFFFF" opacity="0.9"/>
+                    <circle cx="14" cy="14" r="9.5" fill="#1E88E5"/>
+                  </g>
+                </g>
+
+                <!-- Small Circular Collar Pin -->
+                <circle cx="238" cy="296" r="8" fill="#263238" stroke="#CFD8DC" stroke-width="2"/>
+                <circle cx="238" cy="296" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+
+                <!-- White "ANTON" Name Tag -->
+                <g transform="translate(124, 326)">
+                  <rect id="anton-nametag-bg" x="0" y="0" width="60" height="19" rx="4.5" fill="#FFFFFF"/>
+                  <text id="anton-nametag-text" x="30" y="13.5" text-anchor="middle" font-size="11" font-weight="900" fill="#1B2A4A" letter-spacing="0.7">ANTON</text>
+                </g>
+
+                <!-- Gold Shield Pin & Blue-and-White Circular Transit Emblem Pin -->
+                <g transform="translate(244, 320)">
+                  <path d="M0 3.5 L12 0 L24 3.5 V14 C24 21, 12 26, 12 26 C12 26, 0 21, 0 14 Z" fill="#F5A623"/>
+                  <path d="M3.5 6 L12 3.2 L20.5 6 V13.5 C20.5 18, 12 22, 12 22 C12 22, 3.5 18, 3.5 13.5 Z" fill="#FFD54F" opacity="0.65"/>
+
+                  <g transform="translate(39, 13)">
+                    <circle cx="0" cy="0" r="11.5" fill="#FFFFFF"/>
+                    <circle cx="0" cy="0" r="9" fill="#1E88E5"/>
+                    <path d="M-5 3 L2.5 -4 M-1 5 L5 -1" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Blue Retractable Photo ID Badge Clipped to Left Pocket -->
+                <g transform="translate(250, 356)">
+                  <circle cx="16" cy="8" r="11" fill="#1E88E5"/>
+                  <circle cx="16" cy="8" r="5.5" fill="#1565C0"/>
+                  <rect x="12.5" y="18" width="7" height="15" rx="2.5" fill="#CFD8DC"/>
+                  <rect x="0" y="31" width="32" height="53" rx="6" fill="#1E88E5"/>
+                  <rect x="4" y="36" width="24" height="42" rx="3.5" fill="#FFFFFF"/>
+                  <rect x="7" y="40" width="18" height="20" rx="2.5" fill="#E3F2FD"/>
+                  <circle cx="16" cy="48" r="4.2" fill="#FFD8BE"/>
+                  <path d="M11.5 47 C11.5 43, 20.5 43, 20.5 47" fill="#181A24"/>
+                  <path d="M10 59 C10 55, 22 55, 22 59" fill="#1B2A4A"/>
+                  <rect x="8" y="64" width="16" height="2.5" rx="1.2" fill="#1B2A4A"/>
+                  <rect x="10" y="69" width="12" height="2.2" rx="1.1" fill="#64B5F6"/>
+                </g>
+
+                <!-- Large Rounded Chibi Ears -->
+                <g>
+                  <circle cx="126" cy="186" r="25" fill="#FFD8BE"/>
+                  <circle cx="129" cy="186" r="14" fill="#F2A485"/>
+                  <circle cx="294" cy="186" r="25" fill="#FFD8BE"/>
+                  <circle cx="291" cy="186" r="14" fill="#F2A485"/>
+                </g>
+
+                <!-- Head & Soft Chibi Face Shape -->
+                <path d="M136 156 C136 106, 284 106, 284 156 C284 212, 255 244, 210 244 C165 244, 136 212, 136 156 Z" fill="url(#skinShade)"/>
+
+                <!-- Coral-Blushed Cheeks -->
+                <ellipse cx="160" cy="198" rx="23" ry="15" fill="url(#cheekBlush)"/>
+                <ellipse cx="260" cy="198" rx="23" ry="15" fill="url(#cheekBlush)"/>
+
+                <!-- Expressive Round Dark Eyes with White Catchlights -->
+                <g>
+                  <ellipse cx="172" cy="176" rx="13" ry="14.5" fill="#18171C"/>
+                  <circle cx="167.5" cy="170.5" r="4" fill="#FFFFFF"/>
+                  <ellipse cx="248" cy="176" rx="13" ry="14.5" fill="#18171C"/>
+                  <circle cx="243.5" cy="170.5" r="4" fill="#FFFFFF"/>
+                </g>
+
+                <!-- Soft Rounded Eyebrows -->
+                <path d="M157 152 Q172 146 186 152" stroke="#18171C" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+                <path d="M234 152 Q248 146 263 152" stroke="#18171C" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+
+                <!-- Cute Button Nose -->
+                <ellipse cx="210" cy="192" rx="3.6" ry="2.5" fill="#E39774"/>
+
+                <!-- Happy Open Smile -->
+                <path d="M194 205 Q210 210 226 205 C226 220, 194 220, 194 205 Z" fill="#C95B63"/>
+                <path d="M198 206.5 Q210 210 222 206.5 L220 210.5 Q210 213 200 210.5 Z" fill="#FFFFFF"/>
+                <ellipse cx="210" cy="214.5" rx="9" ry="4" fill="#FF8A80"/>
+
+                <!-- Middle-Parted Jet-Black Hair with Exact Wavy Curtain Bangs, Side Tufts & Top Cowlick -->
+                <g>
+                  <!-- Left Curtain Bang & Fluffy Side Tuft -->
+                  <path d="M210 106 C192 106, 186 136, 186 156 C176 144, 173 130, 173 130 C166 148, 150 162, 132 164 C124 146, 126 126, 134 114 L118 110 L138 98 C150 76, 178 68, 206 72 Z" fill="#18171C"/>
+                  <!-- Right Curtain Bang (Slightly Longer Wispy Inner Tip) & Fluffy Side Tuft -->
+                  <path d="M210 106 C228 106, 234 138, 236 160 C246 146, 248 132, 248 132 C256 150, 272 162, 288 164 C296 146, 294 126, 286 114 L302 110 L282 98 C270 76, 242 68, 214 72 Z" fill="#18171C"/>
+                  <!-- Solid Jet-Black Crown Accents -->
+                  <path d="M150 112 C164 82, 192 84, 202 104 C184 96, 164 100, 150 112 Z" fill="#18171C"/>
+                  <path d="M270 112 C256 82, 228 84, 218 104 C236 96, 256 100, 270 112 Z" fill="#18171C"/>
+                  <!-- Signature Top Stray Ahoge Curl -->
+                  <path d="M202 72 Q212 52 234 56 Q218 63 214 74 Z" fill="#18171C"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Interactive Uniform Switcher -->
+          <div class="uniform-switcher-panel">
+            <div class="uniform-switcher-header">
+              <span class="uniform-switcher-label">Pilih Variasi Seragam</span>
+              <span class="uniform-active-tag" id="uniform-selected-label">Biru Tua Navy</span>
+            </div>
+            <div class="swatch-grid" role="radiogroup" aria-label="Pilihan warna seragam Anton">
+              <button type="button" class="swatch-btn is-selected" data-uniform="navy" onclick="selectUniform('navy')" aria-checked="true" role="radio">
+                <span class="swatch-dot" style="background: #1B2A4A;"></span>
+                <span class="swatch-name">Biru Tua<br/><small style="opacity:0.75;font-weight:700;">Navy</small></span>
+              </button>
+              <button type="button" class="swatch-btn" data-uniform="white" onclick="selectUniform('white')" aria-checked="false" role="radio">
+                <span class="swatch-dot" style="background: #F8FAFC;"></span>
+                <span class="swatch-name">Putih<br/><small style="opacity:0.75;font-weight:700;">White</small></span>
+              </button>
+              <button type="button" class="swatch-btn" data-uniform="skyblue" onclick="selectUniform('skyblue')" aria-checked="false" role="radio">
+                <span class="swatch-dot" style="background: #42A5F5;"></span>
+                <span class="swatch-name">Biru Muda<br/><small style="opacity:0.75;font-weight:700;">Sky Blue</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Route Navigation -->
+      <div class="view-footer-nav">
+        <span class="sticker-pill sticker-pill--navy">Halte 1 dari 4 • Studio Identitas</span>
+        <button type="button" class="btn btn--primary" onclick="switchView(2)">
+          <span>Lanjut ke Kampanye serta Vlog</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: TRANSIT CAMPAIGN & 9:16 VLOG SHOWCASE
+         ====================================================================== -->
+    <section id="view-2" class="view-section" aria-labelledby="view2-title">
+      <div class="campaign-layout">
+        <!-- Left Column: Interactive 9:16 Vertical Video Player Mockup -->
+        <div class="phone-mockup-card">
+          <div class="reel-viewport">
+            <svg id="reel-svg-stage" viewBox="0 0 270 480" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="reelNightSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0A1328"/>
+                  <stop offset="100%" stop-color="#1B2A4A"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Background -->
+              <rect width="270" height="480" fill="url(#reelNightSky)"/>
+
+              <!-- SCENE 1 (0:00 - 0:02): GBK Night Exit Crowd -->
+              <g id="reel-scene-0">
+                <ellipse cx="135" cy="175" rx="115" ry="44" fill="#1E88E5" opacity="0.28"/>
+                <path d="M22 175 Q135 128 248 175 L234 218 Q135 190 36 218 Z" fill="#FFFFFF"/>
+                <path d="M30 175 Q135 138 240 175" stroke="#F5A623" stroke-width="5" fill="none"/>
+                <circle cx="58" cy="126" r="8" fill="#FFD54F"/>
+                <circle cx="212" cy="126" r="8" fill="#FFD54F"/>
+                <rect x="0" y="218" width="270" height="262" fill="#14213D"/>
+                <g fill="#263B66">
+                  <circle cx="44" cy="252" r="11"/><rect x="32" y="265" width="24" height="36" rx="8"/>
+                  <circle cx="84" cy="258" r="10"/><rect x="73" y="270" width="22" height="34" rx="8"/>
+                  <circle cx="192" cy="254" r="11"/><rect x="180" y="267" width="24" height="36" rx="8"/>
+                  <circle cx="232" cy="260" r="10"/><rect x="221" y="272" width="22" height="34" rx="8"/>
+                </g>
+                <g transform="translate(82, 250)">
+                  <rect x="8" y="88" width="90" height="96" rx="22" fill="#1B2A4A" stroke="#FFFFFF" stroke-width="3"/>
+                  <rect x="26" y="102" width="24" height="8" rx="2" fill="#FFFFFF"/>
+                  <circle cx="53" cy="54" r="34" fill="#FFD8BE" stroke="#FFFFFF" stroke-width="3"/>
+                  <ellipse cx="36" cy="60" rx="8" ry="5" fill="#FF8A80" opacity="0.7"/>
+                  <ellipse cx="70" cy="60" rx="8" ry="5" fill="#FF8A80" opacity="0.7"/>
+                  <circle cx="43" cy="52" r="4.5" fill="#181A24"/>
+                  <circle cx="63" cy="52" r="4.5" fill="#181A24"/>
+                  <path d="M47 64 Q53 70 59 64" stroke="#C95B63" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M18 46 C20 18, 86 18, 88 46 C74 34, 60 32, 53 44 C46 32, 32 34, 18 46 Z" fill="#181A24"/>
+                </g>
+                <rect x="34" y="210" width="202" height="30" rx="12" fill="#F5A623" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="135" y="229" text-anchor="middle" font-size="11" font-weight="900" fill="#111B33">PINTU KELUAR GBK → JPO SENAYAN</text>
+              </g>
+
+              <!-- SCENE 2 (0:02 - 0:04): Climbing Warm Golden-Lit JPO Stairs -->
+              <g id="reel-scene-1" style="display:none;">
+                <rect width="270" height="480" fill="#15223E"/>
+                <polygon points="36,140 234,140 270,480 0,480" fill="#3E2D24"/>
+                <rect x="44" y="156" width="182" height="18" rx="4" fill="#F5A623" opacity="0.72"/>
+                <rect x="36" y="192" width="198" height="22" rx="4" fill="#F7B742" opacity="0.8"/>
+                <rect x="26" y="232" width="218" height="26" rx="5" fill="#FBC02D" opacity="0.86"/>
+                <rect x="16" y="278" width="238" height="30" rx="5" fill="#FFD54F" opacity="0.92"/>
+                <rect x="6" y="330" width="258" height="34" rx="6" fill="#F5A623"/>
+                <line x1="10" y1="360" x2="48" y2="120" stroke="#FFD54F" stroke-width="7" stroke-linecap="round"/>
+                <line x1="260" y1="360" x2="222" y2="120" stroke="#FFD54F" stroke-width="7" stroke-linecap="round"/>
+                <g transform="translate(88, 178)">
+                  <rect x="14" y="84" width="66" height="84" rx="18" fill="#1B2A4A" stroke="#FFFFFF" stroke-width="3"/>
+                  <circle cx="47" cy="50" r="28" fill="#FFD8BE" stroke="#FFFFFF" stroke-width="3"/>
+                  <circle cx="39" cy="48" r="4" fill="#181A24"/>
+                  <circle cx="55" cy="48" r="4" fill="#181A24"/>
+                  <path d="M20 42 C24 18, 70 18, 74 42 C60 32, 34 32, 20 42 Z" fill="#181A24"/>
+                  <rect x="74" y="76" width="22" height="32" rx="5" fill="#FFFDF7" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="74" y="84" width="22" height="12" fill="#8D6E63"/>
+                  <line x1="85" y1="66" x2="85" y2="76" stroke="#FF8A80" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- SCENE 3 (0:04 - 0:06): Close-up Tapping E-Money Card at Turnstile -->
+              <g id="reel-scene-2" style="display:none;">
+                <rect width="270" height="480" fill="#1B2A4A"/>
+                <rect x="45" y="190" width="180" height="290" rx="24" fill="#283E6B" stroke="#64B5F6" stroke-width="3"/>
+                <circle cx="135" cy="268" r="46" fill="#0F1B35" stroke="#1E88E5" stroke-width="4"/>
+                <circle cx="135" cy="268" r="34" fill="none" stroke="#F5A623" stroke-width="3" stroke-dasharray="6 4"/>
+                <circle cx="135" cy="268" r="20" fill="none" stroke="#64B5F6" stroke-width="2.5"/>
+                <rect x="72" y="132" width="126" height="42" rx="12" fill="#0D3B2E" stroke="#69F0AE" stroke-width="2.5"/>
+                <text x="135" y="151" text-anchor="middle" font-size="10" font-weight="900" fill="#69F0AE">TAP IN BERHASIL</text>
+                <text x="135" y="165" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">TARIF RP 3.500</text>
+                <g transform="translate(86, 224) rotate(-8)">
+                  <rect x="0" y="0" width="96" height="60" rx="12" fill="#1E88E5" stroke="#FFFFFF" stroke-width="3"/>
+                  <rect x="12" y="14" width="18" height="14" rx="3" fill="#F5A623"/>
+                  <text x="12" y="46" font-size="9" font-weight="900" fill="#FFFFFF">E-MONEY JAKARTA</text>
+                </g>
+              </g>
+
+              <!-- SCENE 4 (0:06 - 0:08): Blue-and-White Articulated Bus Arriving at Night Shelter -->
+              <g id="reel-scene-3" style="display:none;">
+                <rect width="270" height="480" fill="#111B33"/>
+                <rect x="14" y="84" width="242" height="34" rx="10" fill="#1E88E5" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="135" y="105" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">HALTE BUNDARAN SENAYAN • KORIDOR 9</text>
+                <rect x="0" y="344" width="270" height="136" fill="#263B66"/>
+                <rect x="0" y="344" width="270" height="10" fill="#F5A623"/>
+                <g transform="translate(18, 178)">
+                  <rect x="0" y="16" width="234" height="136" rx="22" fill="#FFFFFF" stroke="#1E88E5" stroke-width="3"/>
+                  <path d="M0 92 H234 V130 C234 142 224 152 212 152 H22 C10 152 0 142 0 130 Z" fill="#1E88E5"/>
+                  <rect x="34" y="26" width="166" height="22" rx="6" fill="#111B33"/>
+                  <text x="117" y="41" text-anchor="middle" font-size="10.5" font-weight="900" fill="#F5A623">9 | PINANG RANTI - PLUIT</text>
+                  <rect x="24" y="54" width="186" height="34" rx="8" fill="#1B2A4A"/>
+                  <circle cx="34" cy="122" r="11" fill="#FFD54F"/>
+                  <circle cx="200" cy="122" r="11" fill="#FFD54F"/>
+                </g>
+              </g>
+            </svg>
+
+            <div class="reel-top-hud">
+              <span class="reel-badge">9:16 REEL • KORIDOR 9</span>
+              <span class="reel-time-pill" id="reel-timer-display">0:00 dari 0:08</span>
+            </div>
+
+            <div class="reel-caption-overlay" id="reel-caption-box">
+              “Abis konser di GBK jangan kejebak macet! Ikut Anton jalan santai lewat JPO emas ke Halte Bundaran Senayan!”
+            </div>
+          </div>
+
+          <!-- Interactive Video Controls -->
+          <div class="reel-controls">
+            <div class="reel-scrubber-row">
+              <input
+                type="range"
+                id="reel-scrubber"
+                class="reel-scrubber"
+                min="0"
+                max="8"
+                step="0.1"
+                value="0"
+                aria-label="Timeline video teaser 0 sampai 8 detik"
+              />
+            </div>
+            <div class="reel-btn-row">
+              <button type="button" class="btn btn--amber btn--sm" id="reel-play-btn" onclick="toggleReelPlay()">
+                <span id="reel-play-icon">▶</span>
+                <span id="reel-play-text">Putar Teaser</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="reel-cc-btn" onclick="toggleReelCaptions()">
+                <span>Teks: Aktif</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Case Study, Timed Script, Storyboard Frames & Compliance -->
+        <div class="case-study-stack">
+          <div class="sticker-card">
+            <div class="hero-badges">
+              <span class="sticker-pill sticker-pill--sky">Studi Kasus Kampanye</span>
+              <span class="sticker-pill sticker-pill--amber">Koridor 9 Bundaran Senayan</span>
+            </div>
+            <h2 id="view2-title" style="font-size: 1.5rem; font-weight: 900; color: var(--navy); margin-top: 10px;">
+              “Panduan Pulang Konser GBK Naik Transjakarta”
+            </h2>
+            <p style="font-size: 0.92rem; font-weight: 700; color: var(--text-muted); margin-top: 8px;">
+              Rute anti-macet pasca-konser GBK melewati JPO bercahaya emas menuju <strong>Halte Bundaran Senayan</strong> dan naik bus <strong>Koridor 9</strong>, lengkap dengan sisipan alami kartu e-money atau minuman komuter.
+            </p>
+
+            <!-- Timed Indonesian Vlog Script (0:00 - 0:08) -->
+            <div style="margin-top: 18px;">
+              <div class="audience-block-title">Naskah Teaser (0:00 sampai 0:08) • Klik untuk Lompat Adegan</div>
+              <div class="script-timeline">
+                <button type="button" class="script-beat is-active-beat" data-beat="0" onclick="seekReelTo(0.2)">
+                  <span class="script-beat-time">0:00 sampai 0:02</span>
+                  <div class="script-beat-title">Keluar Pintu GBK</div>
+                  <div class="script-beat-line">“Abis konser di GBK jangan kejebak macet! Ikut Anton lewat jalur aman ini.”</div>
+                </button>
+                <button type="button" class="script-beat" data-beat="1" onclick="seekReelTo(2.4)">
+                  <span class="script-beat-time">0:02 sampai 0:04</span>
+                  <div class="script-beat-title">JPO Cahaya Emas serta Minuman</div>
+                  <div class="script-beat-line">“Naik tangga JPO Bundaran Senayan sambil ngadem minum kopi dingin favorit.”</div>
+                </button>
+                <button type="button" class="script-beat" data-beat="2" onclick="seekReelTo(4.4)">
+                  <span class="script-beat-time">0:04 sampai 0:06</span>
+                  <div class="script-beat-title">Tap Kartu E-Money</div>
+                  <div class="script-beat-line">“Tinggal tap kartu e-money sekali di gate halte, saldo aman langsung masuk!”</div>
+                </button>
+                <button type="button" class="script-beat" data-beat="3" onclick="seekReelTo(6.4)">
+                  <span class="script-beat-time">0:06 sampai 0:08</span>
+                  <div class="script-beat-title">Bus Koridor 9 Tiba</div>
+                  <div class="script-beat-line">“Bus gandeng Koridor 9 sudah tiba! Pulang konser nyaman sampai rumah.”</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Visual Storyboard Frame Cards -->
+          <div class="sticker-card">
+            <div class="audience-block-title">4 Frame Storyboard Visual</div>
+            <div class="storyboard-grid">
+              <div class="story-frame-card" onclick="seekReelTo(0.2)">
+                <div class="story-frame-thumb">
+                  <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="120" fill="#1B2A4A"/>
+                    <path d="M16 56 Q80 34 144 56 L136 74 Q80 60 24 74 Z" fill="#FFFFFF"/>
+                    <path d="M22 56 Q80 40 138 56" stroke="#F5A623" stroke-width="3" fill="none"/>
+                    <circle cx="48" cy="92" r="8" fill="#64B5F6"/><circle cx="80" cy="88" r="9" fill="#FF8A80"/><circle cx="112" cy="92" r="8" fill="#64B5F6"/>
+                  </svg>
+                </div>
+                <span class="story-frame-label">FRAME 01 • 0:00</span>
+                <div class="story-frame-desc">Keramaian Pintu Keluar GBK Malam Hari</div>
+              </div>
+
+              <div class="story-frame-card" onclick="seekReelTo(2.4)">
+                <div class="story-frame-thumb">
+                  <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="120" fill="#162442"/>
+                    <polygon points="28,30 132,30 156,120 4,120" fill="#4E3829"/>
+                    <rect x="26" y="46" width="108" height="10" rx="2" fill="#F5A623"/>
+                    <rect x="18" y="68" width="124" height="12" rx="2" fill="#FFD54F"/>
+                    <rect x="10" y="92" width="140" height="14" rx="2" fill="#F5A623"/>
+                    <line x1="12" y1="112" x2="34" y2="24" stroke="#FFD54F" stroke-width="4"/>
+                    <line x1="148" y1="112" x2="126" y2="24" stroke="#FFD54F" stroke-width="4"/>
+                  </svg>
+                </div>
+                <span class="story-frame-label">FRAME 02 • 0:02</span>
+                <div class="story-frame-desc">Naik Tangga JPO Cahaya Emas</div>
+              </div>
+
+              <div class="story-frame-card" onclick="seekReelTo(4.4)">
+                <div class="story-frame-thumb">
+                  <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="120" fill="#1B2A4A"/>
+                    <circle cx="80" cy="68" r="28" fill="#0F1B35" stroke="#1E88E5" stroke-width="3"/>
+                    <circle cx="80" cy="68" r="18" fill="none" stroke="#F5A623" stroke-width="2.5"/>
+                    <rect x="52" y="34" width="56" height="34" rx="7" fill="#1E88E5" stroke="#FFFFFF" stroke-width="2" transform="rotate(-10 80 51)"/>
+                    <rect x="60" y="42" width="11" height="8" rx="2" fill="#F5A623" transform="rotate(-10 80 51)"/>
+                  </svg>
+                </div>
+                <span class="story-frame-label">FRAME 03 • 0:04</span>
+                <div class="story-frame-desc">Close-Up Tap Kartu E-Money di Gate</div>
+              </div>
+
+              <div class="story-frame-card" onclick="seekReelTo(6.4)">
+                <div class="story-frame-thumb">
+                  <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="120" fill="#111B33"/>
+                    <rect x="18" y="34" width="124" height="66" rx="12" fill="#FFFFFF"/>
+                    <path d="M18 72 H142 V88 C142 94.6 136.6 100 130 100 H30 C23.4 100 18 94.6 18 88 Z" fill="#1E88E5"/>
+                    <rect x="30" y="44" width="100" height="22" rx="5" fill="#1B2A4A"/>
+                    <circle cx="34" cy="86" r="6" fill="#FFD54F"/><circle cx="126" cy="86" r="6" fill="#FFD54F"/>
+                  </svg>
+                </div>
+                <span class="story-frame-label">FRAME 04 • 0:06</span>
+                <div class="story-frame-desc">Bus Biru-Putih Tiba di Halte Malam</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compliance Notes -->
+          <div class="compliance-banner">
+            <div style="font-size: 0.92rem; font-weight: 900; color: #004D40;">
+              Catatan Kepatuhan Konten Transit
+            </div>
+            <ul class="compliance-list">
+              <li>Wajib mencantumkan label <strong>#KontenBersponsor • Talenta Virtual Anton</strong> pada unggahan kolaborasi.</li>
+              <li>Panduan rute mengutamakan keselamatan pejalan kaki di JPO dan kesiapan saldo kartu sebelum masuk gate.</li>
+              <li>Penempatan merek disajikan alami tanpa klaim afiliasi resmi dengan operator transportasi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Route Navigation -->
+      <div class="view-footer-nav">
+        <button type="button" class="btn btn--ghost" onclick="switchView(1)">
+          <span aria-hidden="true">←</span>
+          <span>Kembali ke Identitas dan Seragam</span>
+        </button>
+        <button type="button" class="btn btn--primary" onclick="switchView(3)">
+          <span>Lanjut ke Kalkulator Tarif</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: GAMIFIED BUSWAY RATE CARD & CAMPAIGN ESTIMATOR
+         ====================================================================== -->
+    <section id="view-3" class="view-section" aria-labelledby="view3-title">
+      <!-- Top Gamified Busway Track Card -->
+      <div class="sticker-card busway-game-card">
+        <div class="game-header-row">
+          <div>
+            <span class="sticker-pill sticker-pill--sky" style="margin-bottom: 6px;">Jalur Khusus Busway • Gamifikasi Paket</span>
+            <h2 id="view3-title" style="font-size: 1.45rem; font-weight: 900;">
+              Simulasi Halte Kampanye Anton
+            </h2>
+          </div>
+          <div class="tap-in-status-badge" id="tap-in-status-badge" aria-live="polite">
+            <span>TAP-IN: HALTE 2 • KORIDOR UTAMA</span>
+          </div>
+        </div>
+
+        <!-- Horizontal 2D SVG Transjakarta Busway Track with 4 Halte & Animated Bus Sprite -->
+        <div class="busway-track-svg-wrap">
+          <svg viewBox="0 0 920 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta jalur khusus busway dengan 4 halte progresif dan animasi bus Transjakarta">
+            <!-- Subtle Jakarta Skyline Silhouette -->
+            <g fill="#2A406E" opacity="0.55">
+              <rect x="40" y="24" width="34" height="72" rx="4"/>
+              <rect x="82" y="40" width="26" height="56" rx="4"/>
+              <rect x="255" y="18" width="42" height="78" rx="4"/>
+              <rect x="520" y="28" width="38" height="68" rx="4"/>
+              <rect x="760" y="16" width="46" height="80" rx="4"/>
+              <rect x="814" y="36" width="32" height="60" rx="4"/>
+            </g>
+
+            <!-- Busway Dedicated Asphalt Lane -->
+            <rect x="24" y="96" width="872" height="44" rx="14" fill="#131E36" stroke="#F5A623" stroke-width="2.5"/>
+            <!-- Dashed Center Lane Markings -->
+            <line x1="48" y1="118" x2="872" y2="118" stroke="#FFD54F" stroke-width="3" stroke-dasharray="18 14" stroke-linecap="round"/>
+
+            <!-- 4 Progressive Bus Stops (Halte 0, Halte 1, Halte 2, Halte 3) -->
+            <!-- Halte 0: x = 110 -->
+            <g transform="translate(110, 48)">
+              <rect x="-32" y="0" width="64" height="26" rx="8" fill="#1E88E5" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFFFF">HALTE 0</text>
+              <line x1="0" y1="26" x2="0" y2="48" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="0" cy="92" r="8" fill="#F5A623" stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+
+            <!-- Halte 1: x = 345 -->
+            <g transform="translate(345, 48)">
+              <rect x="-32" y="0" width="64" height="26" rx="8" fill="#1E88E5" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFFFF">HALTE 1</text>
+              <line x1="0" y1="26" x2="0" y2="48" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="0" cy="92" r="8" fill="#F5A623" stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+
+            <!-- Halte 2: x = 580 -->
+            <g transform="translate(580, 48)">
+              <rect x="-32" y="0" width="64" height="26" rx="8" fill="#F5A623" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#111B33">HALTE 2</text>
+              <line x1="0" y1="26" x2="0" y2="48" stroke="#F5A623" stroke-width="3"/>
+              <circle cx="0" cy="92" r="8" fill="#F5A623" stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+
+            <!-- Halte 3: x = 815 -->
+            <g transform="translate(815, 48)">
+              <rect x="-32" y="0" width="64" height="26" rx="8" fill="#1E88E5" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFFFF">HALTE 3</text>
+              <line x1="0" y1="26" x2="0" y2="48" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="0" cy="92" r="8" fill="#F5A623" stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+
+            <!-- Custom 2D Sticker-Art Blue-and-White Transjakarta Bus Sprite -->
+            <g id="bus-sprite-group" transform="translate(520, 66)">
+              <!-- Headlight Beam -->
+              <polygon points="116,28 148,18 148,44 116,36" fill="#FFD54F" opacity="0.45"/>
+              <!-- White Sticker Border & Bus Body -->
+              <rect x="0" y="6" width="118" height="44" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+              <!-- Lower Sky Blue Livery -->
+              <path d="M0 28 H118 V41 C118 46.5 113.5 51 108 51 H10 C4.5 51 0 46.5 0 41 Z" fill="#1E88E5"/>
+              <!-- Amber Stripe -->
+              <rect x="0" y="25" width="118" height="4" fill="#F5A623"/>
+              <!-- Windows -->
+              <rect x="10" y="11" width="22" height="11" rx="3" fill="#1B2A4A"/>
+              <rect x="36" y="11" width="22" height="11" rx="3" fill="#1B2A4A"/>
+              <rect x="62" y="11" width="22" height="11" rx="3" fill="#1B2A4A"/>
+              <rect x="88" y="11" width="22" height="11" rx="3" fill="#64B5F6"/>
+              <!-- Wheels -->
+              <circle cx="26" cy="51" r="8.5" fill="#111B33" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="26" cy="51" r="3.5" fill="#CFD8DC"/>
+              <circle cx="92" cy="51" r="8.5" fill="#111B33" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="92" cy="51" r="3.5" fill="#CFD8DC"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 4 Milestone Halte Cards -->
+        <div class="halte-cards-grid">
+          <div class="halte-tier-card" id="halte-card-0">
+            <div class="halte-tier-code">Halte 0 • Depot Konsep</div>
+            <div class="halte-tier-name">Perencanaan Rute</div>
+            <div class="halte-tier-range">Rp 0 sampai Rp 450.000</div>
+            <div class="halte-tier-perk">Konsep kreatif serta riset jalur</div>
+          </div>
+          <div class="halte-tier-card" id="halte-card-1">
+            <div class="halte-tier-code">Halte 1 • Halte Awal</div>
+            <div class="halte-tier-name">Paket Komuter Tunggal</div>
+            <div class="halte-tier-range">Rp 450.001 sampai Rp 1.500.000</div>
+            <div class="halte-tier-perk">1 sampai 3 foto atau 1 teaser singkat</div>
+          </div>
+          <div class="halte-tier-card is-current" id="halte-card-2">
+            <div class="halte-tier-code">Halte 2 • Koridor Utama</div>
+            <div class="halte-tier-name">Paket Multi-Format</div>
+            <div class="halte-tier-range">Rp 1.500.001 sampai Rp 3.000.000</div>
+            <div class="halte-tier-perk">Paket Default Rp 2.500.000</div>
+          </div>
+          <div class="halte-tier-card" id="halte-card-3">
+            <div class="halte-tier-code">Halte 3 • Integrasi Penuh</div>
+            <div class="halte-tier-name">Kampanye Lintas Koridor</div>
+            <div class="halte-tier-range">Di atas Rp 3.000.000</div>
+            <div class="halte-tier-perk">Seri vlog lengkap serta multi-halte</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Estimator Inputs & Live Total Card -->
+      <div class="estimator-grid">
+        <div class="sticker-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.18rem; font-weight:900; color:var(--navy);">Atur Jumlah Aset serta Tarif IDR</h3>
+              <p style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Ubah angka tarif atau jumlah konten untuk simulasi biaya.</p>
+            </div>
+          </div>
+
+          <!-- Quick-Test Preset Buttons -->
+          <div class="preset-bar">
+            <button type="button" class="btn btn--amber btn--sm" onclick="applyPresetDefault()">
+              <span>Paket Default: 3 Foto serta 1 Video</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" onclick="applyPresetZero()">
+              <span>Reset ke 0</span>
+            </button>
+          </div>
+
+          <div class="rate-item-list">
+            <!-- Row 1: Transit Photo / Carousel Post -->
+            <div class="rate-row">
+              <div>
+                <div class="rate-row-title">Foto atau Carousel Transit</div>
+                <div class="rate-row-desc">Potret gaya hidup komuter serta panduan visual halte</div>
+              </div>
+              <div>
+                <label class="input-group-label" for="rate-image">Tarif Satuan (IDR)</label>
+                <input type="number" id="rate-image" class="styled-input" min="0" step="50000" value="350000" oninput="recalculateEstimate()" />
+              </div>
+              <div>
+                <label class="input-group-label" for="qty-image">Jumlah Foto</label>
+                <div class="stepper-control">
+                  <button type="button" class="qty-btn" onclick="adjustQty('image', -1)" aria-label="Kurangi jumlah foto">−</button>
+                  <input type="number" id="qty-image" class="styled-input" min="0" step="1" value="3" oninput="recalculateEstimate()" style="text-align:center;" />
+                  <button type="button" class="qty-btn" onclick="adjustQty('image', 1)" aria-label="Tambah jumlah foto">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Short Vertical Transit Vlog (8s-15s) -->
+            <div class="rate-row">
+              <div>
+                <div class="rate-row-title">Vlog Vertikal Transit (8s sampai 15s)</div>
+                <div class="rate-row-desc">Video vertikal 9:16 cerita rute serta soft-sell produk</div>
+              </div>
+              <div>
+                <label class="input-group-label" for="rate-video">Tarif Satuan (IDR)</label>
+                <input type="number" id="rate-video" class="styled-input" min="0" step="50000" value="1000000" oninput="recalculateEstimate()" />
+              </div>
+              <div>
+                <label class="input-group-label" for="qty-video">Jumlah Video</label>
+                <div class="stepper-control">
+                  <button type="button" class="qty-btn" onclick="adjustQty('video', -1)" aria-label="Kurangi jumlah video">−</button>
+                  <input type="number" id="qty-video" class="styled-input" min="0" step="1" value="1" oninput="recalculateEstimate()" style="text-align:center;" />
+                  <button type="button" class="qty-btn" onclick="adjustQty('video', 1)" aria-label="Tambah jumlah video">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: Base Campaign / Route Concept Fee -->
+            <div class="rate-row">
+              <div>
+                <div class="rate-row-title">Biaya Dasar Konsep serta Rute</div>
+                <div class="rate-row-desc">Riset koridor, naskah Bahasa Indonesia serta arahan kreatif</div>
+              </div>
+              <div>
+                <label class="input-group-label" for="rate-base">Biaya Dasar (IDR)</label>
+                <input type="number" id="rate-base" class="styled-input" min="0" step="50000" value="450000" oninput="recalculateEstimate()" />
+              </div>
+              <div>
+                <span class="input-group-label">Status Biaya Dasar</span>
+                <span class="sticker-pill sticker-pill--mint" id="base-fee-status-pill" style="width:100%; justify-content:center;">Aktif (Rp 450.000)</span>
+              </div>
+
+              <div class="base-fee-toggle-row">
+                <label class="switch-label" for="toggle-base-fee">
+                  <input type="checkbox" id="toggle-base-fee" checked onchange="recalculateEstimate()" />
+                  <span>Terapkan Biaya Dasar (berlaku juga saat 0 foto serta 0 video)</span>
+                </label>
+                <span id="base-fee-note-text">Halte 2 • Koridor Utama</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Receipt Summary Card -->
+        <div class="sticker-card summary-receipt-card">
+          <div class="hero-badges">
+            <span class="sticker-pill sticker-pill--navy">Rincian Estimasi</span>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:900; color:var(--navy);">Ringkasan Paket Kampanye</h3>
+
+          <div class="summary-line">
+            <span id="est-img-label">Foto atau Carousel (3 × Rp 350.000)</span>
+            <strong id="est-img-subtotal">Rp 1.050.000</strong>
+          </div>
+          <div class="summary-line">
+            <span id="est-vid-label">Vlog Vertikal 9:16 (1 × Rp 1.000.000)</span>
+            <strong id="est-vid-subtotal">Rp 1.000.000</strong>
+          </div>
+          <div class="summary-line">
+            <span id="est-base-label">Biaya Dasar Konsep serta Rute</span>
+            <strong id="est-base-subtotal">Rp 450.000</strong>
+          </div>
+          <div class="summary-line">
+            <span>Seragam Anton</span>
+            <strong id="est-uniform-name">Biru Tua Navy</strong>
+          </div>
+
+          <div class="summary-total-box">
+            <div class="summary-total-label">Total Estimasi Kampanye</div>
+            <div class="summary-total-amount" id="est-grand-total">Rp 2.500.000</div>
+          </div>
+
+          <button type="button" class="btn btn--primary" style="width:100%;" onclick="switchView(4)">
+            <span>Isi Kartu E-Money Pemesanan →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Route Navigation -->
+      <div class="view-footer-nav">
+        <button type="button" class="btn btn--ghost" onclick="switchView(2)">
+          <span aria-hidden="true">←</span>
+          <span>Kembali ke Kampanye serta Vlog</span>
+        </button>
+        <button type="button" class="btn btn--amber" onclick="switchView(4)">
+          <span>Isi Kartu E-Money Pemesanan</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: E-MONEY CARD ORDER & BOOKING CHECKOUT + RESPONSIBLE AI POLICY
+         ====================================================================== -->
+    <section id="view-4" class="view-section" aria-labelledby="view4-title">
+      <div class="checkout-grid">
+        <!-- Left Column: Live Interactive Jakarta Transit E-Money / ID Card -->
+        <div>
+          <div class="emoney-card-stage">
+            <div class="emoney-card" id="interactive-emoney-card">
+              <div class="emoney-card-top">
+                <div class="emoney-issuer">
+                  <!-- Contactless NFC Wave SVG -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M8.5 14.5C9.8 13.2 9.8 10.8 8.5 9.5" stroke="#FFD54F" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M11.8 17C14.3 14.5 14.3 9.5 11.8 7" stroke="#FFD54F" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M15.2 19.5C19 15.7 19 8.3 15.2 4.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  <div>
+                    <div class="emoney-issuer-title">JAKARTA TRANSIT E-MONEY</div>
+                    <div class="emoney-issuer-sub">KARTU PEMESANAN • ANTON VIRTUAL</div>
+                  </div>
+                </div>
+                <span class="sticker-pill sticker-pill--amber" style="padding:4px 10px; font-size:0.72rem;" id="card-halte-pill">HALTE 2</span>
+              </div>
+
+              <div class="emoney-chip-row">
+                <!-- Metallic Gold EMV Chip SVG -->
+                <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                  <rect x="1" y="1" width="44" height="34" rx="7" fill="#F5A623" stroke="#FFF8E1" stroke-width="1.5"/>
+                  <path d="M1 12H15M31 12H45M1 24H15M31 24H45M15 1V35M31 1V35" stroke="#8D5500" stroke-width="1.4"/>
+                  <rect x="17" y="10" width="12" height="16" rx="2.5" fill="#FFD54F" stroke="#8D5500" stroke-width="1.2"/>
+                </svg>
+
+                <div class="emoney-holder-block">
+                  <div class="emoney-field-caption">Nama Pemesan atau Brand</div>
+                  <div class="emoney-holder-name" id="card-preview-name">NAMA BRAND ATAU PEMESAN</div>
+                  <div class="emoney-holder-email" id="card-preview-email">email@brandanda.co.id</div>
+                </div>
+
+                <!-- Mini Sticker Badge of Anton in Selected Uniform -->
+                <div class="emoney-mini-sticker" title="Stiker Mini Anton">
+                  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="80" height="80" fill="#FFFDF7"/>
+                    <path id="mini-card-shirt" d="M16 54 C24 48, 56 48, 64 54 L70 80 H10 Z" fill="#1B2A4A"/>
+                    <rect x="22" y="59" width="14" height="5" rx="1.5" fill="#FFFFFF"/>
+                    <circle cx="52" cy="61" r="3" fill="#F5A623"/>
+                    <circle cx="40" cy="34" r="18" fill="#FFD8BE"/>
+                    <ellipse cx="29" cy="38" rx="5" ry="3" fill="#FF8A80" opacity="0.7"/>
+                    <ellipse cx="51" cy="38" rx="5" ry="3" fill="#FF8A80" opacity="0.7"/>
+                    <circle cx="34" cy="33" r="2.8" fill="#181A24"/>
+                    <circle cx="46" cy="33" r="2.8" fill="#181A24"/>
+                    <path d="M36 41 Q40 45 44 41" stroke="#C95B63" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <path d="M20 30 C22 12, 58 12, 60 30 C50 22, 44 22, 40 28 C36 22, 30 22, 20 30 Z" fill="#181A24"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Embedded Live Order Breakdown Strip -->
+              <div class="emoney-back-strip">
+                <div class="emoney-strip-row">
+                  <span>Paket Konten:</span>
+                  <strong id="card-deliverables-summary">3 Foto + 1 Video + Konsep Dasar</strong>
+                </div>
+                <div class="emoney-strip-row">
+                  <span>Seragam Anton:</span>
+                  <strong id="card-uniform-summary">Biru Tua Navy</strong>
+                </div>
+                <div class="emoney-strip-row" id="card-note-row" style="display:none;">
+                  <span>Catatan Rute:</span>
+                  <strong id="card-note-summary" style="max-width:62%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</strong>
+                </div>
+                <div class="emoney-strip-row" style="border-top:1px dashed rgba(255,255,255,0.22); padding-top:6px; margin-top:2px; font-size:0.9rem;">
+                  <span>Total Saldo Kampanye:</span>
+                  <strong id="card-total-summary" style="color:#FFD54F;">Rp 2.500.000</strong>
+                </div>
+              </div>
+
+              <div class="emoney-serial-footer">
+                <span>NO. KARTU: TJ-ANTON-2026-8841</span>
+                <span>PRATINJAU LOKAL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulated Turnstile Gate Status Reader -->
+          <div class="gate-reader-box" id="gate-reader-box" aria-live="polite">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="gate-led"></span>
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; opacity:0.8;">GATE TAP-IN HALTE</div>
+                <div style="font-size:0.92rem; font-weight:900;" id="gate-reader-status">Siap Tap-In • Isi Nama serta Email Pemesan</div>
+              </div>
+            </div>
+            <span class="sticker-pill sticker-pill--amber" style="padding:4px 10px; font-size:0.74rem;">NFC GATE</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Booking Form & Local Boarding Pass Receipt -->
+        <div class="sticker-card">
+          <div class="hero-badges">
+            <span class="sticker-pill sticker-pill--sky">Formulir Pemesanan Lokal</span>
+          </div>
+          <h2 id="view4-title" style="font-size:1.45rem; font-weight:900; color:var(--navy); margin-top:8px;">
+            Konfirmasi Kartu E-Money
+          </h2>
+          <p style="font-size:0.86rem; font-weight:700; color:var(--text-muted); margin-top:4px; margin-bottom:16px;">
+            Data diproses lokal di browser untuk mencetak ringkasan pemesanan.
+          </p>
+
+          <div id="checkout-validation-msg" class="validation-msg" role="alert"></div>
+
+          <form id="booking-form" onsubmit="handleGateTapSubmit(event)" novalidate style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <label class="input-group-label" for="input-client-name">Nama Pemesan atau Brand *</label>
+              <input
+                type="text"
+                id="input-client-name"
+                class="styled-input"
+                placeholder="Contoh: Kopi Susu Komuter"
+                oninput="updateCardPreview()"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="input-group-label" for="input-client-email">Email Pemesan *</label>
+              <input
+                type="email"
+                id="input-client-email"
+                class="styled-input"
+                placeholder="contoh@brandanda.co.id"
+                oninput="updateCardPreview()"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="input-group-label" for="input-campaign-note">Catatan Singkat atau Konsep Rute (Opsional)</label>
+              <input
+                type="text"
+                id="input-campaign-note"
+                class="styled-input"
+                placeholder="Contoh: Rute Dukuh Atas ke Blok M"
+                oninput="updateCardPreview()"
+              />
+            </div>
+
+            <div>
+              <span class="input-group-label">Ubah Variasi Seragam Anton (Opsional)</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn--ghost btn--sm" onclick="selectUniform('navy')">Biru Tua Navy</button>
+                <button type="button" class="btn btn--ghost btn--sm" onclick="selectUniform('white')">Putih White</button>
+                <button type="button" class="btn btn--ghost btn--sm" onclick="selectUniform('skyblue')">Biru Muda Sky Blue</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--amber" style="width:100%; margin-top:4px; font-size:1rem;">
+              <span>Tap Kartu di Gate untuk Konfirmasi Pesanan</span>
+            </button>
+          </form>
+
+          <!-- Local Boarding Pass / Summary Receipt -->
+          <div class="boarding-pass-receipt" id="boarding-pass-receipt">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="sticker-pill sticker-pill--mint">BEEP! Pesanan Tercatat di Gate</span>
+              <span style="font-size:0.78rem; font-weight:900; color:var(--navy);" id="receipt-timestamp"></span>
+            </div>
+            <pre class="receipt-pre" id="receipt-text-output"></pre>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary btn--sm" onclick="copyOrderSummary()">
+                <span>Salin Ringkasan Pesanan</span>
+              </button>
+              <span id="copy-feedback-badge" style="font-size:0.82rem; font-weight:800; color:#00695C; display:none;">
+                ✓ Ringkasan tersalin ke clipboard!
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsible AI & Brand Safety Policy Panel -->
+      <div class="policy-panel">
+        <div class="hero-badges">
+          <span class="sticker-pill sticker-pill--navy">Kebijakan AI Bertanggung Jawab serta Keamanan Merek</span>
+        </div>
+        <h3 style="font-size:1.12rem; font-weight:900; color:var(--navy); margin-top:8px;">
+          Komitmen Transparansi Kreator Virtual
+        </h3>
+        <div class="policy-grid">
+          <div class="policy-item">
+            <div class="policy-item-title">(a) Label Talenta Virtual AI</div>
+            <div class="policy-item-text">
+              Seluruh materi promosi yang menampilkan Anton wajib mencantumkan label keterbukaan <strong>Talenta Virtual AI</strong> atau <strong>#KontenBersponsor</strong> bagi audiens.
+            </div>
+          </div>
+          <div class="policy-item">
+            <div class="policy-item-title">(b) Bukan Perwakilan Resmi Operator</div>
+            <div class="policy-item-text">
+              Anton adalah kreator virtual independen bertema komuter Jakarta dan <strong>bukan</strong> juru bicara maupun bagian resmi dari PT Transportasi Jakarta (Transjakarta) kecuali bermitra resmi.
+            </div>
+          </div>
+          <div class="policy-item">
+            <div class="policy-item-title">(c) Kepatuhan Merek serta Data Jujur</div>
+            <div class="policy-item-text">
+              Penggunaan elemen visual halte serta merek pihak ketiga mengikuti aturan hak cipta yang berlaku tanpa angka keterlibatan palsu maupun testimoni fiktif.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Route Navigation -->
+      <div class="view-footer-nav">
+        <button type="button" class="btn btn--ghost" onclick="switchView(3)">
+          <span aria-hidden="true">←</span>
+          <span>Kembali ke Kalkulator Tarif</span>
+        </button>
+        <button type="button" class="btn btn--navy" onclick="switchView(1)">
+          <span>Kembali ke Awal Rute</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       CLIENT-SIDE APPLICATION LOGIC (ZERO EXTERNAL REQUESTS OR STORAGE)
+       ======================================================================== -->
+  <script>
+    /**
+     * Global in-memory state for Anton's Commercial Portfolio & Booking App.
+     * Strictly client-side in browser memory—zero external API calls or storage.
+     */
+    const appState = {
+      activeView: 1,
+      uniform: 'navy',
+      pricing: {
+        imageRate: 350000,
+        imageQty: 3,
+        videoRate: 1000000,
+        videoQty: 1,
+        baseRate: 450000,
+        applyBaseFee: true,
+        total: 2500000,
+        halteIndex: 2,
+        halteTitle: 'Halte 2 • Koridor Utama'
+      },
+      reel: {
+        isPlaying: false,
+        currentTime: 0,
+        duration: 8.0,
+        captionsOn: true,
+        lastFrameTs: null,
+        rafId: null
+      }
+    };
+
+    /**
+     * Uniform color palettes inspired by Transjakarta uniform variations.
+     */
+    const UNIFORM_VARIANTS = {
+      navy: {
+        key: 'navy',
+        shortLabel: 'Biru Tua',
+        fullLabel: 'Biru Tua Navy',
+        shirtFill: '#1B2A4A',
+        trimFill: '#111C33',
+        pocketFill: '#14213D',
+        patchFill: '#1E88E5',
+        patchBorder: '#F5A623',
+        tagBg: '#FFFFFF',
+        tagText: '#1B2A4A'
+      },
+      white: {
+        key: 'white',
+        shortLabel: 'Putih',
+        fullLabel: 'Putih White',
+        shirtFill: '#F8FAFC',
+        trimFill: '#1B2A4A',
+        pocketFill: '#EEF2F6',
+        patchFill: '#1B2A4A',
+        patchBorder: '#F5A623',
+        tagBg: '#1B2A4A',
+        tagText: '#FFFFFF'
+      },
+      skyblue: {
+        key: 'skyblue',
+        shortLabel: 'Biru Muda',
+        fullLabel: 'Biru Muda Sky Blue',
+        shirtFill: '#42A5F5',
+        trimFill: '#1565C0',
+        pocketFill: '#2196F3',
+        patchFill: '#1B2A4A',
+        patchBorder: '#F5A623',
+        tagBg: '#FFFFFF',
+        tagText: '#1B2A4A'
+      }
+    };
+
+    /**
+     * Formats integer IDR amounts cleanly as "Rp 2.500.000".
+     */
+    function formatIDR(value) {
+      const safeNum = Math.max(0, Math.round(Number(value) || 0));
+      return 'Rp ' + safeNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    /**
+     * Switches between the 4 dedicated transit route views.
+     */
+    function switchView(viewNumber) {
+      const targetView = Number(viewNumber);
+      if (targetView < 1 || targetView > 4) return;
+
+      appState.activeView = targetView;
+
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.remove('is-active');
+      });
+      const activeSection = document.getElementById('view-' + targetView);
+      if (activeSection) {
+        activeSection.classList.add('is-active');
+      }
+
+      document.querySelectorAll('.route-tab').forEach((tab) => {
+        const isCurrent = Number(tab.dataset.view) === targetView;
+        tab.classList.toggle('is-active', isCurrent);
+        tab.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+      });
+
+      if (targetView !== 2 && appState.reel.isPlaying) {
+        toggleReelPlay(false);
+      }
+
+      if (targetView === 4) {
+        updateCardPreview();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Dynamically updates Anton's illustrated SVG uniform in View 1,
+     * mini sticker in View 4, and syncs order summaries across views.
+     */
+    function selectUniform(variantKey) {
+      const variant = UNIFORM_VARIANTS[variantKey] || UNIFORM_VARIANTS.navy;
+      appState.uniform = variant.key;
+
+      const shirtEl = document.getElementById('uniform-shirt-main');
+      const sleeveLeftEl = document.getElementById('uniform-sleeve-left');
+      const sleeveRightEl = document.getElementById('uniform-sleeve-right');
+      const collarLeftEl = document.getElementById('uniform-collar-left');
+      const collarRightEl = document.getElementById('uniform-collar-right');
+      const epLeftEl = document.getElementById('uniform-epaulette-left');
+      const epRightEl = document.getElementById('uniform-epaulette-right');
+      const pocketLeftEl = document.getElementById('uniform-pocket-left');
+      const pocketRightEl = document.getElementById('uniform-pocket-right');
+      const flapLeftEl = document.getElementById('uniform-flap-left');
+      const flapRightEl = document.getElementById('uniform-flap-right');
+      const patchFillEl = document.getElementById('uniform-sleeve-patch-fill');
+      const patchBorderEl = document.getElementById('uniform-sleeve-patch-border');
+      const tagBgEl = document.getElementById('anton-nametag-bg');
+      const tagTextEl = document.getElementById('anton-nametag-text');
+
+      if (shirtEl) shirtEl.setAttribute('fill', variant.shirtFill);
+      if (sleeveLeftEl) sleeveLeftEl.setAttribute('fill', variant.shirtFill);
+      if (sleeveRightEl) sleeveRightEl.setAttribute('fill', variant.shirtFill);
+      if (collarLeftEl) collarLeftEl.setAttribute('fill', variant.trimFill);
+      if (collarRightEl) collarRightEl.setAttribute('fill', variant.trimFill);
+      if (epLeftEl) epLeftEl.setAttribute('fill', variant.trimFill);
+      if (epRightEl) epRightEl.setAttribute('fill', variant.trimFill);
+      if (pocketLeftEl) pocketLeftEl.setAttribute('fill', variant.pocketFill);
+      if (pocketRightEl) pocketRightEl.setAttribute('fill', variant.pocketFill);
+      if (flapLeftEl) flapLeftEl.setAttribute('fill', variant.trimFill);
+      if (flapRightEl) flapRightEl.setAttribute('fill', variant.trimFill);
+      if (patchFillEl) patchFillEl.setAttribute('fill', variant.patchFill);
+      if (patchBorderEl) patchBorderEl.setAttribute('fill', variant.patchBorder);
+      if (tagBgEl) tagBgEl.setAttribute('fill', variant.tagBg);
+      if (tagTextEl) tagTextEl.setAttribute('fill', variant.tagText);
+
+      const miniCardShirt = document.getElementById('mini-card-shirt');
+      if (miniCardShirt) miniCardShirt.setAttribute('fill', variant.shirtFill);
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        const isSelected = btn.dataset.uniform === variant.key;
+        btn.classList.toggle('is-selected', isSelected);
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      });
+
+      const selectedLabel = document.getElementById('uniform-selected-label');
+      const navPill = document.getElementById('nav-uniform-pill');
+      const estUniform = document.getElementById('est-uniform-name');
+      const cardUniform = document.getElementById('card-uniform-summary');
+
+      if (selectedLabel) selectedLabel.textContent = variant.fullLabel;
+      if (navPill) navPill.textContent = 'Seragam: ' + variant.shortLabel;
+      if (estUniform) estUniform.textContent = variant.fullLabel;
+      if (cardUniform) cardUniform.textContent = variant.fullLabel;
+
+      updateCardPreview();
+    }
+
+    /* ========================================================================
+       VIEW 2: INTERACTIVE 9:16 VERTICAL VLOG PLAYER (0:00 - 0:08)
+       ======================================================================== */
+    const REEL_BEATS = [
+      {
+        start: 0,
+        end: 2,
+        caption: '“Abis konser di GBK jangan kejebak macet! Ikut Anton jalan santai lewat JPO emas ke Halte Bundaran Senayan!”'
+      },
+      {
+        start: 2,
+        end: 4,
+        caption: '“Naik tangga JPO Bundaran Senayan yang terang serta aman sambil ngadem minum kopi dingin favorit.”'
+      },
+      {
+        start: 4,
+        end: 6,
+        caption: '“Tinggal tap kartu e-money sekali di gate halte, saldo aman langsung masuk!”'
+      },
+      {
+        start: 6,
+        end: 8.1,
+        caption: '“Bus gandeng Koridor 9 sudah tiba! Pulang konser nyaman dan hemat sampai rumah.”'
+      }
+    ];
+
+    function renderReelFrame(timeSec) {
+      const clamped = Math.max(0, Math.min(appState.reel.duration, timeSec));
+      appState.reel.currentTime = clamped;
+
+      const scrubber = document.getElementById('reel-scrubber');
+      const timerDisplay = document.getElementById('reel-timer-display');
+      if (scrubber) scrubber.value = clamped.toFixed(1);
+      if (timerDisplay) {
+        const wholeSec = Math.min(8, Math.floor(clamped));
+        timerDisplay.textContent = `0:0${wholeSec} dari 0:08`;
+      }
+
+      let beatIdx = 0;
+      if (clamped >= 6) beatIdx = 3;
+      else if (clamped >= 4) beatIdx = 2;
+      else if (clamped >= 2) beatIdx = 1;
+
+      for (let i = 0; i < 4; i++) {
+        const sceneEl = document.getElementById('reel-scene-' + i);
+        if (sceneEl) {
+          sceneEl.style.display = i === beatIdx ? 'block' : 'none';
+        }
+      }
+
+      const captionEl = document.getElementById('reel-caption-box');
+      if (captionEl) {
+        captionEl.textContent = REEL_BEATS[beatIdx].caption;
+      }
+
+      document.querySelectorAll('.script-beat').forEach((card) => {
+        card.classList.toggle('is-active-beat', Number(card.dataset.beat) === beatIdx);
+      });
+    }
+
+    function reelAnimationLoop(timestamp) {
+      if (!appState.reel.isPlaying) return;
+      if (!appState.reel.lastFrameTs) appState.reel.lastFrameTs = timestamp;
+      const dt = (timestamp - appState.reel.lastFrameTs) / 1000;
+      appState.reel.lastFrameTs = timestamp;
+
+      let nextTime = appState.reel.currentTime + dt;
+      if (nextTime >= appState.reel.duration) {
+        nextTime = 0;
+      }
+      renderReelFrame(nextTime);
+      appState.reel.rafId = requestAnimationFrame(reelAnimationLoop);
+    }
+
+    function toggleReelPlay(forceState) {
+      const nextPlaying = typeof forceState === 'boolean' ? forceState : !appState.reel.isPlaying;
+      appState.reel.isPlaying = nextPlaying;
+      appState.reel.lastFrameTs = null;
+
+      const iconEl = document.getElementById('reel-play-icon');
+      const textEl = document.getElementById('reel-play-text');
+      if (iconEl) iconEl.textContent = nextPlaying ? '❚❚' : '▶';
+      if (textEl) textEl.textContent = nextPlaying ? 'Jeda Teaser' : 'Putar Teaser';
+
+      if (nextPlaying) {
+        appState.reel.rafId = requestAnimationFrame(reelAnimationLoop);
+      } else if (appState.reel.rafId) {
+        cancelAnimationFrame(appState.reel.rafId);
+      }
+    }
+
+    function seekReelTo(seconds) {
+      renderReelFrame(seconds);
+    }
+
+    function toggleReelCaptions() {
+      appState.reel.captionsOn = !appState.reel.captionsOn;
+      const captionBox = document.getElementById('reel-caption-box');
+      const ccBtn = document.getElementById('reel-cc-btn');
+      if (captionBox) {
+        captionBox.classList.toggle('is-hidden', !appState.reel.captionsOn);
+      }
+      if (ccBtn) {
+        ccBtn.innerHTML = `<span>Teks: ${appState.reel.captionsOn ? 'Aktif' : 'Mati'}</span>`;
+      }
+    }
+
+    document.getElementById('reel-scrubber').addEventListener('input', function (e) {
+      if (appState.reel.isPlaying) toggleReelPlay(false);
+      renderReelFrame(parseFloat(e.target.value) || 0);
+    });
+
+    /* ========================================================================
+       VIEW 3: GAMIFIED BUSWAY RATE ESTIMATOR
+       ======================================================================== */
+    function adjustQty(type, delta) {
+      const inputEl = document.getElementById(type === 'image' ? 'qty-image' : 'qty-video');
+      if (!inputEl) return;
+      const currentVal = Math.max(0, Math.floor(Number(inputEl.value) || 0));
+      inputEl.value = Math.max(0, currentVal + delta);
+      recalculateEstimate();
+    }
+
+    function applyPresetDefault() {
+      document.getElementById('rate-image').value = 350000;
+      document.getElementById('qty-image').value = 3;
+      document.getElementById('rate-video').value = 1000000;
+      document.getElementById('qty-video').value = 1;
+      document.getElementById('rate-base').value = 450000;
+      document.getElementById('toggle-base-fee').checked = true;
+      recalculateEstimate();
+    }
+
+    function applyPresetZero() {
+      document.getElementById('qty-image').value = 0;
+      document.getElementById('qty-video').value = 0;
+      document.getElementById('toggle-base-fee').checked = true;
+      recalculateEstimate();
+    }
+
+    function recalculateEstimate() {
+      const imageRate = Math.max(0, Number(document.getElementById('rate-image').value) || 0);
+      const imageQty = Math.max(0, Math.floor(Number(document.getElementById('qty-image').value) || 0));
+      const videoRate = Math.max(0, Number(document.getElementById('rate-video').value) || 0);
+      const videoQty = Math.max(0, Math.floor(Number(document.getElementById('qty-video').value) || 0));
+      const baseRate = Math.max(0, Number(document.getElementById('rate-base').value) || 0);
+      const applyBaseFee = document.getElementById('toggle-base-fee').checked;
+
+      const imgSubtotal = imageQty * imageRate;
+      const vidSubtotal = videoQty * videoRate;
+      const activeBase = applyBaseFee ? baseRate : 0;
+      const grandTotal = imgSubtotal + vidSubtotal + activeBase;
+
+      let halteIndex = 0;
+      let halteBadgeText = 'TAP-IN: HALTE 0 • DEPOT KONSEP';
+      let halteShort = 'HALTE 0';
+      let busTranslateX = 52;
+
+      if (grandTotal <= 450000) {
+        halteIndex = 0;
+        halteBadgeText = 'TAP-IN: HALTE 0 • DEPOT KONSEP';
+        halteShort = 'HALTE 0';
+        const ratio = Math.min(1, grandTotal / 450000);
+        busTranslateX = 51 + ratio * 35;
+      } else if (grandTotal <= 1500000) {
+        halteIndex = 1;
+        halteBadgeText = 'TAP-IN: HALTE 1 • HALTE AWAL';
+        halteShort = 'HALTE 1';
+        const ratio = (grandTotal - 450000) / (1500000 - 450000);
+        busTranslateX = 240 + ratio * 65;
+      } else if (grandTotal <= 3000000) {
+        halteIndex = 2;
+        halteBadgeText = 'TAP-IN: HALTE 2 • KORIDOR UTAMA';
+        halteShort = 'HALTE 2';
+        const ratio = (grandTotal - 1500000) / (3000000 - 1500000);
+        busTranslateX = 475 + ratio * 68;
+      } else {
+        halteIndex = 3;
+        halteBadgeText = 'TAP-IN: HALTE 3 • INTEGRASI PENUH';
+        halteShort = 'HALTE 3';
+        busTranslateX = 756;
+      }
+
+      appState.pricing = {
+        imageRate,
+        imageQty,
+        videoRate,
+        videoQty,
+        baseRate,
+        applyBaseFee,
+        total: grandTotal,
+        halteIndex,
+        halteTitle: halteBadgeText.replace('TAP-IN: ', '')
+      };
+
+      const busSprite = document.getElementById('bus-sprite-group');
+      if (busSprite) {
+        busSprite.setAttribute('transform', `translate(${busTranslateX.toFixed(1)}, 66)`);
+      }
+
+      const badgeEl = document.getElementById('tap-in-status-badge');
+      if (badgeEl) {
+        badgeEl.textContent = halteBadgeText;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const cardEl = document.getElementById('halte-card-' + i);
+        if (cardEl) {
+          cardEl.classList.toggle('is-reached', i <= halteIndex);
+          cardEl.classList.toggle('is-current', i === halteIndex);
+        }
+      }
+
+      const basePill = document.getElementById('base-fee-status-pill');
+      const baseNoteText = document.getElementById('base-fee-note-text');
+      if (basePill) {
+        basePill.textContent = applyBaseFee ? 'Aktif (' + formatIDR(baseRate) + ')' : 'Nonaktif (Rp 0)';
+      }
+      if (baseNoteText) {
+        if (imageQty === 0 && videoQty === 0) {
+          baseNoteText.textContent = applyBaseFee
+            ? '0 Foto serta 0 Video: Biaya Dasar berlaku'
+            : '0 Foto serta 0 Video: Total Rp 0';
+        } else {
+          baseNoteText.textContent = `${imageQty} Foto + ${videoQty} Video + Biaya Dasar`;
+        }
+      }
+
+      document.getElementById('est-img-label').textContent = `Foto atau Carousel (${imageQty} × ${formatIDR(imageRate)})`;
+      document.getElementById('est-img-subtotal').textContent = formatIDR(imgSubtotal);
+      document.getElementById('est-vid-label').textContent = `Vlog Vertikal 9:16 (${videoQty} × ${formatIDR(videoRate)})`;
+      document.getElementById('est-vid-subtotal').textContent = formatIDR(vidSubtotal);
+      document.getElementById('est-base-label').textContent = applyBaseFee ? 'Biaya Dasar Konsep serta Rute' : 'Biaya Dasar (Tidak Diterapkan)';
+      document.getElementById('est-base-subtotal').textContent = formatIDR(activeBase);
+      document.getElementById('est-grand-total').textContent = formatIDR(grandTotal);
+
+      const navTotalPill = document.getElementById('nav-total-pill');
+      if (navTotalPill) {
+        navTotalPill.textContent = 'Estimasi: ' + formatIDR(grandTotal);
+      }
+
+      const cardHaltePill = document.getElementById('card-halte-pill');
+      if (cardHaltePill) {
+        cardHaltePill.textContent = halteShort;
+      }
+
+      updateCardPreview();
+    }
+
+    /* ========================================================================
+       VIEW 4: E-MONEY CARD LIVE PREVIEW, TAP-IN ANIMATION & RECEIPT COPY
+       ======================================================================== */
+    function updateCardPreview() {
+      const nameInput = document.getElementById('input-client-name');
+      const emailInput = document.getElementById('input-client-email');
+      const noteInput = document.getElementById('input-campaign-note');
+
+      const rawName = (nameInput ? nameInput.value.trim() : '');
+      const rawEmail = (emailInput ? emailInput.value.trim() : '');
+      const rawNote = (noteInput ? noteInput.value.trim() : '');
+
+      const previewName = document.getElementById('card-preview-name');
+      const previewEmail = document.getElementById('card-preview-email');
+      if (previewName) {
+        previewName.textContent = rawName ? rawName.toUpperCase() : 'NAMA BRAND ATAU PEMESAN';
+      }
+      if (previewEmail) {
+        previewEmail.textContent = rawEmail || 'email@brandanda.co.id';
+      }
+
+      const noteRow = document.getElementById('card-note-row');
+      const noteSummary = document.getElementById('card-note-summary');
+      if (noteRow && noteSummary) {
+        if (rawNote) {
+          noteRow.style.display = 'flex';
+          noteSummary.textContent = rawNote;
+        } else {
+          noteRow.style.display = 'none';
+        }
+      }
+
+      const p = appState.pricing;
+      const variant = UNIFORM_VARIANTS[appState.uniform] || UNIFORM_VARIANTS.navy;
+      const delivText = `${p.imageQty} Foto + ${p.videoQty} Video${p.applyBaseFee ? ' + Konsep Dasar' : ''}`;
+
+      const delivEl = document.getElementById('card-deliverables-summary');
+      const uniformEl = document.getElementById('card-uniform-summary');
+      const totalEl = document.getElementById('card-total-summary');
+
+      if (delivEl) delivEl.textContent = delivText;
+      if (uniformEl) uniformEl.textContent = variant.fullLabel;
+      if (totalEl) totalEl.textContent = formatIDR(p.total);
+    }
+
+    function playGateBeepChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+        osc.frequency.setValueAtTime(1318.5, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.28);
+      } catch (e) {
+        // Silently ignore if audio context is blocked
+      }
+    }
+
+    function handleGateTapSubmit(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('input-client-name').value.trim();
+      const emailVal = document.getElementById('input-client-email').value.trim();
+      const noteVal = document.getElementById('input-campaign-note').value.trim();
+      const errorBox = document.getElementById('checkout-validation-msg');
+
+      if (!nameVal) {
+        errorBox.textContent = 'Mohon isi Nama Pemesan atau Brand terlebih dahulu sebelum tap kartu di gate.';
+        errorBox.classList.add('is-visible');
+        document.getElementById('input-client-name').focus();
+        return;
+      }
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        errorBox.textContent = 'Mohon masukkan alamat Email Pemesan yang valid (contoh: nama@brand.co.id).';
+        errorBox.classList.add('is-visible');
+        document.getElementById('input-client-email').focus();
+        return;
+      }
+
+      errorBox.classList.remove('is-visible');
+
+      const cardEl = document.getElementById('interactive-emoney-card');
+      const gateBox = document.getElementById('gate-reader-box');
+      const gateStatus = document.getElementById('gate-reader-status');
+
+      if (cardEl) {
+        cardEl.classList.remove('is-tapping');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('is-tapping');
+        setTimeout(() => cardEl.classList.remove('is-tapping'), 520);
+      }
+
+      if (gateBox) gateBox.classList.add('is-beep');
+      if (gateStatus) gateStatus.textContent = 'BEEP! Pesanan Tercatat di Gate • Saldo Terkunci';
+
+      playGateBeepChime();
+
+      const p = appState.pricing;
+      const variant = UNIFORM_VARIANTS[appState.uniform] || UNIFORM_VARIANTS.navy;
+      const nowStr = new Date().toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      const summaryLines = [
+        '==============================================',
+        'BOARDING PASS PEMESANAN KAMPANYE • ANTON',
+        'Talenta Virtual Transit • Jakarta',
+        '==============================================',
+        `No. Kartu      : TJ-ANTON-2026-8841`,
+        `Waktu Tap-In   : ${nowStr}`,
+        `Pemesan        : ${nameVal}`,
+        `Email Kontak   : ${emailVal}`,
+        `Seragam Anton  : ${variant.fullLabel}`,
+        `Tier Halte     : ${p.halteTitle}`,
+        '----------------------------------------------',
+        `• Foto atau Carousel (${p.imageQty} × ${formatIDR(p.imageRate)}) : ${formatIDR(p.imageQty * p.imageRate)}`,
+        `• Vlog 9:16 (${p.videoQty} × ${formatIDR(p.videoRate)})           : ${formatIDR(p.videoQty * p.videoRate)}`,
+        `• Biaya Dasar Konsep serta Rute      : ${formatIDR(p.applyBaseFee ? p.baseRate : 0)}`,
+        '----------------------------------------------',
+        `TOTAL ESTIMASI                       : ${formatIDR(p.total)}`,
+        noteVal ? `Catatan Rute   : ${noteVal}` : 'Catatan Rute   : Standar rute komuter Jakarta',
+        '==============================================',
+        'Catatan: Transaksi simulasi lokal pada browser.'
+      ].join('\n');
+
+      document.getElementById('receipt-timestamp').textContent = nowStr;
+      document.getElementById('receipt-text-output').textContent = summaryLines;
+      document.getElementById('boarding-pass-receipt').classList.add('is-visible');
+      document.getElementById('copy-feedback-badge').style.display = 'none';
+    }
+
+    function copyOrderSummary() {
+      const textToCopy = document.getElementById('receipt-text-output').textContent;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = textToCopy;
+      tempTextarea.setAttribute('readonly', '');
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.left = '-9999px';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback-badge');
+        if (feedback) {
+          feedback.style.display = 'inline-block';
+        }
+      } catch (err) {
+        // Fallback silently if copy command is restricted
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectUniform('navy');
+      renderReelFrame(0);
+      recalculateEstimate();
+    });
+  </script>
+</body>
+</html>
